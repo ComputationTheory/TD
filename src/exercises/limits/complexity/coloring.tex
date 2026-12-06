@@ -1,0 +1,496 @@
+% SPDX-License-Identifier: CC-BY-SA-4.0
+% Author: Matthieu Perrin
+
+\begingroup
+
+\definecolor{Vert}{RGB}{46, 139, 87}    
+\definecolor{Fraise}{RGB}{220, 20, 60}  
+\definecolor{Noisette}{RGB}{149, 86, 40}
+
+\tikzset{
+  base/.style={    circle,                     draw, minimum size=8mm,},
+  noisette/.style={rectangle,                  draw, minimum size=7mm, fill=Noisette!30,},
+  fraise/.style={  diamond,                    draw, minimum size=9mm, fill=Fraise!30,},
+  vert/.style={    rectangle, rounded corners, draw, minimum size=7mm, fill=Vert!30,},
+}
+
+\begin{exercice}[$3\textsc{-Coloring} \in \textsc{np-hard}$]
+
+  \begin{minipage}{.7\textwidth}
+  On commence par rappeler quelques définitions sur les graphes.
+  \begin{itemize}
+  \item Un \emph{graphe non-orienté} est un couple $G = \langle S, A \rangle$,
+    où $S = \{s_1, \ldots, s_n\}$ est l'ensemble de ses \emph{sommets}
+    et $A$ est l'ensemble de ses \emph{arêtes}, qui sont des paires non-ordonnées $\{s_i, s_j\}$.
+  \item Une 3-\emph{coloration} de $G$ est une fonction $c : S \rightarrow \{\mathit{noisette}, \mathit{fraise}, \mathit{vert}\}$
+    qui associe à chaque sommet une couleur,
+    telle que, pour toute arête $\{s_i, s_j\} \in A$, $c(s_i) \neq c(s_j)$
+    (c'est-à-dire que deux sommets adjacents sont de couleurs différentes).
+  \item Un graphe $G$ est dit 3-\emph{coloriable} s'il existe une 3-\emph{coloration} de $G$.
+  \end{itemize}
+
+  Par exemple, le graphe ci-contre est 3-coloriable.
+  Pour plus de clarté, les trois couleurs seront également représentées par trois formes de sommets distinctes. 
+  \end{minipage}%
+  \begin{minipage}{.3\textwidth}
+    \centering
+    \scalebox{.75}{
+      \begin{tikzpicture}
+        \node[fraise]   (11) at (090:12mm) {}; 
+        \node[noisette] (12) at (162:12mm) {}; 
+        \node[noisette] (13) at (234:12mm) {}; 
+        \node[vert]     (14) at (306:12mm) {}; 
+        \node[vert]     (15) at (018:12mm) {}; 
+        \node[vert]     (21) at (090:24mm) {}; 
+        \node[fraise]   (22) at (162:24mm) {}; 
+        \node[vert]     (23) at (234:24mm) {}; 
+        \node[noisette] (24) at (306:24mm) {}; 
+        \node[fraise]   (25) at (018:24mm) {}; 
+
+        \draw (11) -- (13) -- (15) -- (12) -- (14) -- (11);
+        \draw (21) -- (22) -- (23) -- (24) -- (25) -- (21);
+        \draw (11) -- (21);
+        \draw (12) -- (22);
+        \draw (13) -- (23);
+        \draw (14) -- (24);
+        \draw (15) -- (25);
+      \end{tikzpicture}
+    }
+  \end{minipage}
+  
+  \vspace{3mm}
+  On considère maintenant le problème $3\textsc{-Coloring}$ défini ci-dessous.
+  Le but de cet exercice est de montrer que $3\textsc{-Coloring}$ est NP-difficile.
+
+  \Probleme{3-Coloring}{
+    Un graphe non-orienté $G$.
+  }{
+    $G$ est-il $3$-coloriable ?
+  }
+  
+  \vspace{3mm}
+  \begin{questions}
+  \item Les deux graphes suivants sont-ils $3$-coloriables ?
+    Justifiez en donnant une $3$-coloration, ou en expliquant brièvement pourquoi il ne peut pas y en avoir.
+  \end{questions}
+
+  \begin{minipage}{.2\textwidth}
+    \scalebox{.75}{
+    \begin{tikzpicture}
+      \node[base] (1) at (090:15mm) {}; 
+      \node[base] (2) at (162:15mm) {}; 
+      \node[base] (3) at (234:15mm) {}; 
+      \node[base] (4) at (306:15mm) {}; 
+      \node[base] (5) at (018:15mm) {}; 
+
+      \draw (1) -- (2) -- (3) -- (4) -- (5) -- (1);
+      \draw (3) -- (1) -- (4);
+    \end{tikzpicture}
+    }
+  \end{minipage}%
+  \begin{minipage}{.8\textwidth}
+    \begin{corrections}
+      Oui :
+      
+      \begin{tikzpicture}
+        \node[vert]     (1) at (090:10mm) {}; 
+        \node[fraise]   (2) at (162:10mm) {}; 
+        \node[noisette] (3) at (234:10mm) {}; 
+        \node[fraise]   (4) at (306:10mm) {}; 
+        \node[noisette] (5) at (018:10mm) {}; 
+
+        \draw (1) -- (2) -- (3) -- (4) -- (5) -- (1);
+        \draw (3) -- (1) -- (4);
+      \end{tikzpicture}
+    \end{corrections}
+  \end{minipage}
+
+  \vspace{2mm}
+  \begin{minipage}{.2\textwidth}
+    \scalebox{.75}{
+    \begin{tikzpicture}
+      \node[base] (0) at (090:00mm) {}; 
+      \node[base] (1) at (090:15mm) {}; 
+      \node[base] (2) at (162:15mm) {}; 
+      \node[base] (3) at (234:15mm) {}; 
+      \node[base] (4) at (306:15mm) {}; 
+      \node[base] (5) at (018:15mm) {}; 
+
+      \draw (1) -- (2) -- (3) -- (4) -- (5) -- (1);
+      \draw (1) -- (0) -- (2) -- (0) -- (3) -- (0) -- (4) -- (0) -- (5);
+    \end{tikzpicture}
+    }
+  \end{minipage}%
+  \begin{minipage}{.8\textwidth}
+    \begin{corrections}
+      Non : il faut trois couleurs pour colorier l'extérieur, plus une pour le sommet central. 
+    \end{corrections}
+  \end{minipage}
+
+  On cherche maintenant à démontrer que le problème $3\textsc{-Coloring}$
+  est NP-difficile par une réduction polynomiale de $3\textsc{-sat}$ vers $3\textsc{-Coloring}$.
+  On rappelle la définition du problème $3\textsc{-sat}$ :
+
+  \Probleme{3-SAT}{
+    Une formule booléenne $\varphi = C_1 \wedge C_2 \wedge \ldots \wedge C_p$,  
+    où chaque clause $C_i$ ($1 \leq i \leq p$) est une disjonction d'\textbf{exactement} trois littéraux,
+    et chaque littéral est soit une variable $x_j$, soit une négation $\lnot x_j$  
+    pour une variable $x_j$ parmi un ensemble $\{x_1, x_2, \ldots, x_n\}$.
+  }{
+    Existe-t-il une valuation $\{x_1, x_2, \ldots, x_n\} \rightarrow \{\text{vrai}, \text{faux}\}$ qui satisfait $\varphi$ ?
+  }
+
+  
+  \begin{questions}
+  \item L'instance suivante de 3-\textsc{sat} est-elle positive ? Justifiez. 
+
+    $$\varphi \quad\eqdef\quad (x_1 \lor x_2 \lor x_3) \land (x_1 \lor \neg x_2 \lor x_3) \land (\neg x_1 \lor x_4 \lor \neg x_3) \land (\neg x_1 \lor \neg x_4 \lor \neg x_3)$$
+    
+  \end{questions}
+  \begin{corrections}
+    L'instance est positive. Une valuation possible est :
+    $$[x_1 \mapsto \mathit{vrai}, x_2 \mapsto \mathit{vrai}, x_3 \mapsto \mathit{faux}, x_4 \mapsto \mathit{faux}]$$
+  \end{corrections}
+
+  \begin{minipage}{.25\textwidth}
+    \begin{tikzpicture}[x=7mm, y=7mm]
+      \node[noisette] (N)  at (2,2) {$N$}; 
+      \node[vert]     (V)  at (1,4) {$V$}; 
+      \node[fraise]   (F)  at (3,4) {$F$}; 
+      \node[base]     (a1) at (4,3) {$a_1$}; 
+      \node[base]     (b1) at (4,1) {$b_1$}; 
+      \node[base]     (a2) at (3,0) {$a_2$}; 
+      \node[base]     (b2) at (1,0) {$b_2$}; 
+      \node[base]     (a3) at (0,1) {$a_3$}; 
+      \node[base]     (b3) at (0,3) {$b_3$}; 
+
+      \draw (N) -- (V)  -- (F)  -- (N);
+      \draw (N) -- (a1) -- (b1) -- (N);
+      \draw (N) -- (a2) -- (b2) -- (N);
+      \draw (N) -- (a3) -- (b3) -- (N);
+    \end{tikzpicture}
+  \end{minipage}%
+  \begin{minipage}{.75\textwidth}
+    On considère maintenant les 3-colorations du graphe $G_0$ représenté ci-contre.
+    À partir de maintenant, on se concentrera uniquement sur les colorations
+    pour lesquelles les sommets $N$ (\emph{neutre}), $V$ (\emph{vrai}) et $F$ (\emph{faux})
+    sont coloriés respectivement en \emph{noisette}, \emph{vert} et \emph{fraise}.
+
+    Pour $i \in \{1,2,3\}$, on note $x_i$ le prédicat unaire sur les 3-colorations $c$ défini par :
+    $$x_i(c) \quad \eqdef\quad ``c(a_i) = c(V)".$$
+  \end{minipage}
+
+  \begin{questions}
+  \item Combien de 3-colorations $c$ existe-t-il pour le graphe $G_0$ ci-dessus,
+    en supposant que les sommets $N$, $V$ et $F$ sont coloriés comme indiqué ?
+    Justifiez.
+    
+    Caractérisez de manière \emph{unique} la coloration $c_0$ dessinée à gauche de la zone de réponse
+    par une formule booléenne en $x_1(c_0)$, $x_2(c_0)$ et $x_3(c_0)$.
+  \end{questions}
+  \begin{minipage}{.25\textwidth}
+    \begin{tikzpicture}[x=7mm, y=7mm]\small
+      \node[noisette] (N)  at (2,2) {$N$}; 
+      \node[vert]     (V)  at (1,4) {$V$}; 
+      \node[fraise]   (F)  at (3,4) {$F$}; 
+      \node[vert]     (a1) at (4,3) {$a_1$}; 
+      \node[fraise]   (b1) at (4,1) {$b_1$}; 
+      \node[fraise]   (a2) at (3,0) {$a_2$}; 
+      \node[vert]     (b2) at (1,0) {$b_2$}; 
+      \node[vert]     (a3) at (0,1) {$a_3$}; 
+      \node[fraise]   (b3) at (0,3) {$b_3$}; 
+
+      \draw (N) -- (V)  -- (F)  -- (N);
+      \draw (N) -- (a1) -- (b1) -- (N);
+      \draw (N) -- (a2) -- (b2) -- (N);
+      \draw (N) -- (a3) -- (b3) -- (N);
+    \end{tikzpicture}
+  \end{minipage}%
+  \begin{minipage}{.75\textwidth}
+    \begin{corrections}
+      Il existe 8 colorations : pour chaque triangle $(N, a_i, b_i)$, on peut choisir de colorier $a_i$ soit en vert $(x_i)$ soit en fraise $(\lnot x_i)$,
+      et cela impose la couleur de $b_i$. Les trois choix étant indépendants, on obtient $2^3 = 8$ colorations. 
+
+      Dans le graphe de gauche, un choix est imposé pour chaque $x_i(c_0)$. La coloration correspond
+      donc à la valuation :
+      $$c_0 = [x_1 \mapsto \mathit{vrai}, x_2 \mapsto \mathit{faux}, x_3 \mapsto \mathit{vrai}].$$
+
+      La 3-coloration $c_0$ est donc l'unique 3-coloration du graphe telle que :
+      $$x_1(c_0) \land \lnot x_2(c_0) \land x_3(c_0).$$
+    \end{corrections}
+  \end{minipage}
+
+  \begin{questions}
+  \item On étend le graphe $G_0$ par l'ajout des sommets $c_1, c_2, c_3$ et des arêtes représentées ci-dessous.
+    Déterminez le prédicat logique $P(c)$ sur $x_1(c)$ et $x_2(c)$ qui caractérise l'ensemble des 3-colorations
+    valides de ce nouveau graphe. Justifiez.
+    
+    \textit{Indice : Testez toutes les possibilités pour les valeurs de $x_1(c)$ et $x_2(c)$, et déterminez pour lesquelles une 3-coloration du graphe est possible. 
+      Identifiez ensuite l’unique prédicat logique correspondant.}
+
+    \begin{center}
+    \scalebox{.8}{
+      \begin{tikzpicture}[x=7mm, y=7mm]\small
+        \node[noisette] (N)  at (2,2)  {$N$}; 
+        \node[vert]     (V)  at (1,4)  {$V$}; 
+        \node[fraise]   (F)  at (3,4)  {$F$}; 
+        \node[base]     (a1) at (4,3)  {$a_1$}; 
+        \node[base]     (b1) at (4,1)  {$b_1$}; 
+        \node[base]     (a2) at (3,0)  {$a_2$}; 
+        \node[base]     (b2) at (1,0)  {$b_2$}; 
+        \node[base]     (a3) at (0,1)  {$a_3$}; 
+        \node[base]     (b3) at (0,3)  {$b_3$}; 
+        \node[base]     (C1) at (8,2)  {$c_1$}; 
+        \node[base]     (C2) at (8,0)  {$c_2$}; 
+        \node[base]     (C3) at (10,1) {$c_3$}; 
+        
+        \draw (N) -- (V)  -- (F)  -- (N);
+        \draw (N) -- (a1) -- (b1) -- (N);
+        \draw (N) -- (a2) -- (b2) -- (N);
+        \draw (N) -- (a3) -- (b3) -- (N);
+
+        \draw (C1) -- (C2) -- (C3) -- (C1);
+        \draw (b1) -- (C1);
+        \draw (a2) -- (C2);
+        \path (C3) edge[bend right=57, distance=68] (N);
+        \path (C3) edge[out=110,in=20, distance=50] (F);
+      \end{tikzpicture}
+    }
+    \end{center}
+
+  \end{questions}
+  \begin{corrections}
+    Le sommet $c_3$ est relié à $N$ (noisette) et $F$ (fraise), il est donc nécessairement vert.
+    Ses voisins $c_1$ et $c_2$ ne peuvent pas être verts.
+    Comme ils sont reliés entre eux, ils doivent se partager les couleurs noisette et fraise.
+    Le voisin ($b_1$ ou $a_2$) du sommet fraise est nécessairement vert.
+    Autrement dit, $a_1$ n'est pas vert, ou $a_2$ est vert.
+
+    Les colorations du graphe modifié sont donc exactement celles telles que :
+    $$\lnot x_1 \lor x_2.$$
+  \end{corrections}
+
+  \begin{questions}
+  \item On considère maintenant le graphe $G_1$ ci-dessous.
+    Le sommet $N$ a été représenté deux fois pour plus de clarté,
+    mais il s'agit bien du même sommet. 
+
+    Montrez que toute coloration $c$ du graphe $G_1$ vérifie le prédicat suivant :
+    $$c(l_1) = c(V) \quad\lor\quad  c(l_2) = c(V) \quad\lor\quad c(l_3) = c(V)$$
+  \end{questions}
+  \begin{center}
+    \scalebox{.8}{
+    \begin{tikzpicture}[x=14mm, y=7mm]\small
+      \node[noisette] (N2) at (0,3) {$N$}; 
+      
+      \node[base]     (L1) at (1,5) {$l_1$}; 
+      \node[base]     (L2) at (1,3) {$l_2$}; 
+      \node[base]     (L3) at (1,1) {$l_3$}; 
+      
+      \node[base]     (C1) at (3,5) {$c_1$}; 
+      \node[base]     (C2) at (3,3) {$c_2$}; 
+      \node[base]     (C3) at (4,4) {$c_3$}; 
+
+      \node[base]     (D1) at (5,3) {$d_1$}; 
+      \node[base]     (D2) at (5,1) {$d_2$}; 
+      \node[base]     (D3) at (6,2) {$d_3$}; 
+
+      \node[noisette] (N)  at (8,4) {$N$}; 
+      \node[fraise]   (F)  at (8,2) {$F$}; 
+      \node[vert]     (V)  at (9,3) {$V$}; 
+
+      \draw (N) -- (V)  -- (F)  -- (N);
+      \draw (N) -- (D3) -- (F);
+      \draw (N) -- (C3);
+
+      \draw (N2) -- (L1);
+      \draw (N2) -- (L2);
+      \draw (N2) -- (L3);
+
+      \draw (C1) -- (C2) -- (C3) -- (C1);
+      \draw (L1) -- (C1);
+      \draw (L2) -- (C2);
+
+      \draw (D1) -- (D2) -- (D3) -- (D1);
+      \draw (C3) -- (D1);
+      \draw (L3) -- (D2);
+
+    \end{tikzpicture}
+    }
+  \end{center}
+  \begin{corrections}
+    Premièrement, on remarque que les arêtes avec les sommets externes imposent les restrictions suivantes :
+    \begin{itemize}
+    \item $d_3$ est forcément vert. 
+    \item $c_3$ est vert ou fraise. 
+    \item $l_i$ est vert ou fraise, pour tout $i \in \{1, 2, 3\}$. 
+    \end{itemize}
+
+    Comme dans la question précédente, $c(d_3) = c(V)$ implique $c(l_3) = c(V) \lor c(c_3) = c(V)$.
+    De plus, $c(c_3) = c(V)$ implique $c(l_1) = c(V) \lor c(c_2) = c(V)$.
+    On en déduit donc que toute 3-coloration respecte le prédicat : 
+
+    $$c(l_1) = c(V) \lor c(l_2) = c(V) \lor c(l_3) = c(V)$$
+  \end{corrections}
+
+
+  \begin{questions}
+  \item Complétez le graphe ci-dessous pour que ses 3-colorations $c$ soient
+    exactement celles qui vérifient : 
+    $$\psi(c) \quad\eqdef\quad (x_1(c) \lor \lnot x_2(c) \lor \lnot x_3(c)) \quad\land\quad (\lnot x_1(c) \lor x_2(c) \lor x_3(c))$$
+
+    Vous donnerez également une 3-coloration de votre graphe, ainsi que la valuation satisfaisant $\psi$ qui lui correspond.
+
+    \textit{Indice : vous pourrez réutiliser le gadget de la question précédente en choisissant
+      pertinemment les sommets qui joueront le rôle de $l_1$, $l_2$ et $l_3$.}
+  \end{questions}
+%  \begin{responseenv}[2]
+
+    Les sommets $N$, $V$ et $F$ ont été répétés pour aider à la clarté du dessin.
+
+    \begin{center}
+    \begin{tikzpicture}[x=9.5mm, y=9.5mm]\small
+      \node[noisette] (N)  at (6,22)   {$N$}; 
+      \node[vert]     (V)  at (5,24)   {$V$}; 
+      \node[fraise]   (F)  at (7,24)   {$F$}; 
+      \node[base]     (a1) at (8,23)   {$a_1$}; 
+      \node[base]     (b1) at (8,21)   {$b_1$}; 
+      \node[base]     (a2) at (7,20)   {$a_2$}; 
+      \node[base]     (b2) at (5,20)   {$b_2$}; 
+      \node[base]     (a3) at (4,21)   {$a_3$}; 
+      \node[base]     (b3) at (4,23)   {$b_3$};
+
+      \node[vert]     (V1) at (2, 7.5) {$V$}; 
+      \node[vert]     (V2) at (10,7.5) {$V$}; 
+      \node[fraise]   (F1) at (0, 7.5) {$F$}; 
+      \node[fraise]   (F2) at (12,7.5) {$F$}; 
+      \node[noisette] (N1) at (1, 9)   {$N$}; 
+      \node[noisette] (N2) at (11,9)   {$N$}; 
+      \draw (N1) -- (V1)  -- (F1)  -- (N1);
+      \draw (N2) -- (V2)  -- (F2)  -- (N2);
+      
+      \draw (N) -- (V)  -- (F)  -- (N);
+      \draw (N) -- (a1) -- (b1) -- (N);
+      \draw (N) -- (a2) -- (b2) -- (N);
+      \draw (N) -- (a3) -- (b3) -- (N);
+    \end{tikzpicture}
+    \end{center}
+
+    Valuation de $\psi$ : 
+    \vspace{1.2cm}
+    
+%  \end{responseenv}
+  \begin{corrections}
+    Il y a plusieurs valuations de $\psi$ possibles. Ici, on donne une coloration correspondant à la valuation
+    $$[x_1 \mapsto \mathit{vrai}, x_2 \mapsto \mathit{vrai}, x_3 \mapsto \mathit{faux}]$$
+
+    \begin{center}
+    \begin{tikzpicture}[x=10mm, y=10mm]\small
+      \node[noisette] (N)  at (6,22)   {$N$}; 
+      \node[vert]     (V)  at (5,24)   {$V$}; 
+      \node[fraise]   (F)  at (7,24)   {$F$}; 
+      \node[vert]     (a1) at (8,23)   {$a_1$}; 
+      \node[fraise]   (b1) at (8,21)   {$b_1$}; 
+      \node[vert]     (a2) at (7,20)   {$a_2$}; 
+      \node[fraise]   (b2) at (5,20)   {$b_2$}; 
+      \node[fraise]   (a3) at (4,21)   {$a_3$}; 
+      \node[vert]     (b3) at (4,23)   {$b_3$};
+
+      \node[vert]     (V1) at (2, 7.5) {$V$}; 
+      \node[vert]     (V2) at (10,7.5) {$V$}; 
+      \node[fraise]   (F1) at (0, 7.5) {$F$}; 
+      \node[fraise]   (F2) at (12,7.5) {$F$}; 
+      \node[noisette] (N1) at (1, 9)   {$N$}; 
+      \node[noisette] (N2) at (11,9)   {$N$}; 
+      \draw (N1) -- (V1)  -- (F1)  -- (N1);
+      \draw (N2) -- (V2)  -- (F2)  -- (N2);
+      
+      \draw (N) -- (V)  -- (F)  -- (N);
+      \draw (N) -- (a1) -- (b1) -- (N);
+      \draw (N) -- (a2) -- (b2) -- (N);
+      \draw (N) -- (a3) -- (b3) -- (N);
+
+      % Première clause
+      \node[fraise]   (C11) at (3,17) {$c_1^1$}; 
+      \node[noisette] (C12) at (1,17) {$c_2^1$}; 
+      \node[vert]     (C13) at (2,15) {$c_3^1$}; 
+      \node[noisette] (D11) at (2,13) {$d_1^1$}; 
+      \node[fraise]   (D12) at (0,13) {$d_2^1$}; 
+      \node[vert]     (D13) at (1,11) {$d_3^1$}; 
+      \draw (a1.south east) to[out=-60, in=0, distance=100] (C11.east);
+      \draw (b2) -- (C12);
+      \path (b3) edge[bend right] (D12);
+      \draw (C13) -- (D11);
+      \draw (C11) -- (C12) -- (C13) -- (C11);
+      \draw (D11) -- (D12) -- (D13) -- (D11);
+      \draw (D13) -- (N1);
+      \path (D13) edge[bend right] (F1);
+      \path (C13) edge[bend left] (N1);
+      
+      % Deuxième clause
+      \node[fraise]   (C21) at (11,17) {$c_1^2$}; 
+      \node[noisette] (C22) at (09,17) {$c_2^2$}; 
+      \node[vert]     (C23) at (10,15) {$c_3^2$}; 
+      \node[noisette] (D22) at (12,13) {$d_2^2$}; 
+      \node[fraise]   (D21) at (10,13) {$d_1^2$}; 
+      \node[vert]     (D23) at (11,11) {$d_3^2$}; 
+      \draw (b1) to[out=-30, in=80, distance=100] (D22);
+      \draw (a2) -- (C21);
+      \path (a3) edge[bend right] (C22);
+      \draw (C23) -- (D21);
+      \draw (C21) -- (C22) -- (C23) -- (C21);
+      \draw (D21) -- (D22) -- (D23) -- (D21);
+      \draw (D23) -- (N2);
+      \path (D23) edge[bend left] (F2);
+      \path (C23) edge[bend right] (N2);
+
+      \begin{scope}[on background layer]
+        \node[rounded corners, draw, fill=black!15, fit=(C11)(D12)(D13)] {};
+        \node[rounded corners, draw, fill=black!15, fit=(C22)(D22)(D23)(C21)] {};
+      \end{scope}
+    \end{tikzpicture}
+    \end{center}
+  \end{corrections}
+
+  \begin{questions}
+  \item En vous appuyant sur les gadgets étudiés dans les questions précédentes,
+    montrez que le problème $3\textsc{-Coloring}$ est \textsc{np}-difficile par réduction depuis $3\textsc{-sat}$.
+    Votre réponse devra impérativement :
+    \begin{enumerate}
+    \item Décrire brièvement une réduction de $3\textsc{-sat}$ vers $3\textsc{-Coloring}$ ;
+    \item Énoncer sans démonstration la propriété de correction définissant les réductions ;
+    \item Justifier pourquoi cette réduction est polynomiale ;
+    \item Conclure sur la complexité de $3\textsc{-Coloring}$.
+    \end{enumerate}
+  \end{questions}
+  %\response[2]{20cm}
+  \begin{corrections}
+    \begin{enumerate}
+    \item On construit une réduction $f : \mathcal{I}(3\textsc{-sat}) \rightarrow \mathcal{I}(3\textsc{-Coloring})$.
+      Pour une formule $\varphi$ en 3-CNF, on construit un graphe $f(\varphi) = \langle S, A \rangle$ comme suit.
+      \begin{description}
+      \item[Contrôle :] On place un triangle central $\{N, V, F\}$. Dans la suite, étant donnée une 3-coloration $c$,
+        on nommera $\mathit{noisette} = c(N)$, $\mathit{vert} = c(V)$ et $\mathit{fraise} = c(F)$.
+      \item[Variables :] Pour chaque variable $x_i$, on crée deux sommets, $a_i$ et $b_i$,
+        tels que $\{N, a_i, b_i\}$ forme un triangle.
+        Ils sont donc forcés à prendre les couleurs $\{\mathit{vert}, \mathit{fraise}\}$,
+        représentant respectivement le littéral $x_i$ et sa négation $\lnot x_i$.
+      \item[Clause :] Pour chaque clause $C_j = (\ell_1 \lor \ell_2 \lor \ell_3)$,
+        on implante le gadget de clause étudié précédemment (succession de triangles),
+        relié aux sommets littéraux correspondants.
+      \end{description}
+    \item La réduction assure que : $\varphi \in \textsc{pos}(3\textsc{-sat}) \Leftrightarrow f(\varphi) \in \textsc{pos}(3\textsc{-Coloring})$.
+    \item La réduction est polynomiale en temps et en espace par rapport à $n$ (nombre de variables) et $p$ (nombre de clauses) :
+      Le nombre de sommets est $3 + 2n + 6p$ et le nombre d'arêtes est $3 + 3n + 13p$.
+      La structure du graphe est obtenue par un simple parcours de la formule $\varphi$,
+      chaque symbole de la formule générant un nombre constant de sommets et d'arêtes.
+    \item Comme $3\textsc{-sat}$ est \textsc{np}-complet,
+      l'existence d'une telle réduction polynomiale de $3\textsc{-sat}$ vers $3\textsc{-Coloring}$
+      prouve que $3\textsc{-Coloring}$ est \textsc{np}-difficile.
+    \end{enumerate}
+  \end{corrections}
+  
+\end{exercice}
+
+\endgroup
+\endinput

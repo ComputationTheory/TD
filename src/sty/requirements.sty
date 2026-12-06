@@ -11,6 +11,8 @@
 \RequirePackage{cleveref}
 \RequirePackage{subcaption}
 \usetikzlibrary{decorations.pathmorphing, backgrounds, fit}
+\usetikzlibrary{patterns, patterns.meta}
+\usetikzlibrary{shapes.geometric}
 \RequirePackage{mdframed}
 
 \PassOptionsToPackage{vlined}{algorithm2e}
@@ -19,6 +21,18 @@
 \RequirePackage{trees}
 \RequirePackage{dominos}
 \RequirePackage{citations}
+
+\newcommand{\bigveeunique}{\mathop{\mathpalette\bigveeuniqueaux\relax}\displaylimits}
+\newcommand{\bigveeuniqueaux}[2]{%
+  \setbox0=\hbox{$#1\bigvee$}%
+  \copy0%
+  \kern-\wd0%
+  \hbox to \wd0{%
+    \hss
+    \raisebox{0.4ex}[0pt][0pt]{!}%
+    \hss
+  }%
+}
 
 \DeclareMathOperator\eqdef{\stackrel{\text{def}}{=}}
 \newtheorem{definition}{Definition}

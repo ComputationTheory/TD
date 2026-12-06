@@ -243,7 +243,7 @@
 }
 
 \begin{exercice}[\textsc{Circuit Hamiltonien} est NP-complet%
-    \footnote{Vidéo détaillée de la réduction de \textsc{3-SAT} à \textsc{Cycle Hamiltonien} : \url{https://www.youtube.com/watch?v=OHnX-R_SBpM}}]
+    \footnote{Vidéo détaillée de la réduction de \textsc{3-sat} à \textsc{Cycle Hamiltonien} : \url{https://www.youtube.com/watch?v=OHnX-R_SBpM}}]
   \label{exo:reductions/complexity/hamiltonian}
 
   On commence par introduire quelques définitions sur les graphes.
@@ -511,11 +511,11 @@
   \end{corrections}
 
   \ifnotcorrection{\pagebreak}
-  On cherche maintenant à démontrer que le problème \textsc{Circuit Hamiltonien} est NP-difficile par une réduction polynomiale de \textsc{Sat} vers \textsc{Circuit Hamiltonien}.
+  On cherche maintenant à démontrer que le problème \textsc{Circuit Hamiltonien} est NP-difficile par une réduction polynomiale de \textsc{cnf-sat} vers \textsc{Circuit Hamiltonien}.
   On rappelle :
 
-  \Probleme{Sat}{
-    Une formule booléenne $\varphi$ en forme normale conjonctive (FNC), construite sur un ensemble $X=\{x_1,\dots,x_n\}$ de variables.
+  \Probleme{cnf-sat}{
+    Une formule booléenne $\varphi$ en forme normale conjonctive (CNF), construite sur un ensemble $X=\{x_1,\dots,x_n\}$ de variables.
   }{
     Existe-t-il une affectation (Vrai/Faux) de chaque variable $x_i$ qui rend $\varphi$ satisfiable ?
   }
@@ -738,7 +738,7 @@
   \item Définir une transformation $\mathcal{G}$ qui, à toute formule $\varphi$
     en forme normale conjonctive sur des variables $x_1,\dots,x_n$, associe un graphe orienté $\mathcal{G}(\varphi)$
     dont $\varphi$ caractérise les circuits hamiltoniens.
-    En déduire que $\varphi \in \textsc{Sat} \iff \mathcal{G}(\varphi) \in \textsc{Circuit Hamiltonien}$.
+    En déduire que $\varphi \in \textsc{cnf-sat} \iff \mathcal{G}(\varphi) \in \textsc{Circuit Hamiltonien}$.
   \end{questions}
   \begin{corrections}
     $$
@@ -759,7 +759,7 @@
     La formule $\varphi$ décrit précisément les circuits hamiltoniens de $\mathcal{G}(\varphi)$.
     Il existe donc une affectation des variables de $\varphi$ si, et seulement si,
     il existe un circuits hamiltoniens dans $\mathcal{G}(\varphi)$.
-    Autrement dit, $$\varphi \in \textsc{Sat} \iff \mathcal{G}(\varphi) \in \textsc{Circuit Hamiltonien}.$$
+    Autrement dit, $$\varphi \in \textsc{cnf-sat} \iff \mathcal{G}(\varphi) \in \textsc{Circuit Hamiltonien}.$$
   \end{corrections}
   
   \begin{questions}
@@ -780,7 +780,7 @@
   \item Que peut-on conclure sur la complexité de \textsc{Circuit Hamiltonien} ? 
   \end{questions}
   \begin{corrections}
-    On a une réduction polynomiale de \textsc{Sat} vers \textsc{Circuit Hamiltonien}.
+    On a une réduction polynomiale de \textsc{cnf-sat} vers \textsc{Circuit Hamiltonien}.
     On en déduit que \textsc{Circuit Hamiltonien} est NP-difficile.
     De plus, on sait que \textsc{Circuit Hamiltonien} est NP.
     On en déduit que \textsc{Circuit Hamiltonien} est NP-complet.

@@ -1,0 +1,290 @@
+% SPDX-License-Identifier: CC-BY-SA-4.0
+% Author: Matthieu Perrin
+
+\begingroup
+
+\begin{exercice}[Théorème de Cook-Levin]
+
+  Le théorème de Cook-Levin affirme que le problème \textsc{sat} est \textsc{np}-complet.
+  Dans cet exercice, nous décomposons sa démonstration en plusieurs réductions distinctes,
+  et nous nous intéressons spécifiquement à la réduction de \textsc{NPUniversal} vers \textsc{prop-sat},
+  une généralisation de \textsc{sat} qui n'impose pas à ses instances d'entrée d'être en forme normale conjonctive.
+  La transformée de Tseytin \footnote{G. S. Tseytin, \emph{On the complexity of derivation in propositional calculus.} Leningrad Seminar on Mathematical Logic. (1966)}
+  permet ensuite de conclure sur la \textsc{np}-difficulté de \textsc{sat}. 
+  $$
+  \text{Problème NP quelconque}
+  \xrightarrow{\text{CM}}_P
+  \textsc{NPUniversal}
+  \xrightarrow{\text{ce TD}}_P
+  \textsc{prop-sat}
+  \xrightarrow{\text{Transformée de Tseytin}}_P
+  \textsc{sat} 
+  $$
+
+  On considère des formules propositionnelles construites à partir
+  de variables booléennes et des connecteurs logiques $\land$, $\lor$
+  et $\lnot$. Pour un ensemble fini de formules
+  $\Phi=\{\varphi_0,\ldots,\varphi_n\}$, on utilisera les notations suivantes :
+  \begin{itemize}
+  \item $\displaystyle \bigwedge_{i = 0}^n \varphi_i \eqdef \varphi_0 \land \ldots \land \varphi_n$
+    signifie que toutes les formules de $\Phi$ doivent être vraies ;
+  \item $\displaystyle \bigvee_{i = 0}^n \varphi_i \eqdef \varphi_0 \lor \ldots \lor \varphi_n$
+    signifie qu'au moins une formule de $\Phi$ doit être vraie ;
+  \item $\displaystyle \bigveeunique_{i = 0}^n \varphi_i \eqdef
+    \left(\bigvee_{i = 0}^n \varphi_i \right) \land \left(\bigwedge_{i=0}^{n} \bigwedge_{j=0}^{i-1} \lnot (\varphi_i \land \varphi_j)\right)$
+    signifie qu'exactement une formule de $\Phi$ doit être vraie.
+  \end{itemize}
+
+  On considère le problème \textsc{prop-sat} suivant. 
+  \Probleme{prop-sat}{
+    Une formule propositionnelle $\varphi$ (pas forcément en forme normale conjonctive), construite sur un ensemble $X=\{x_1,\dots,x_n\}$ de variables.
+  }{
+    Existe-t-il une affectation (Vrai/Faux) de chaque variable $x_i$ qui rend $\varphi$ satisfiable ?
+  }
+
+  On définit les ensembles de variables et les formules suivantes :
+  $$
+  \begin{array}{@{}r@{~\eqdef\quad}l@{\quad\quad}r@{~\eqdef\quad}l@{\quad\quad}r@{~\eqdef\quad}l@{}}
+    (u) & \displaystyle \left\{u_i^c \mid 0 \le i \le 3, 0 \le c \le 1 \right\} &
+    \varphi_u & \displaystyle \bigwedge_{i=0}^3 \bigveeunique_{c = 0}^1 u_i^c &
+    \varphi_{abab} & \displaystyle u_0^0\land u_1^1\land u_2^0\land u_3^1
+    \\[2mm]
+    (s) & \displaystyle \left\{s_i^q \mid 0 \le i \le 4, 0 \le q \le 2 \right\} &
+    \varphi_s & \displaystyle \bigwedge_{i=0}^4 \bigveeunique_{q = 0}^2 s_i^q  \land s_0^0 \land s_4^0 &
+    \varphi_{bbaa} & \displaystyle u_0^1\land u_1^1\land u_2^0\land u_3^0
+    \\[2mm]
+    \varphi_t & \multicolumn{5}{l}{\displaystyle \bigwedge_{i=0}^{3}\left( 
+      \begin{array}{@{\,}l@{~\lor~}l@{~\lor~}l@{\,}}
+        \left(s_i^0 \land u_i^0 \land s_{i+1}^1\right) &
+        \left(s_i^1 \land u_i^1 \land s_{i+1}^0\right) &
+        \left(s_i^2 \land u_i^0 \land s_{i+1}^0\right) ~\lor \\
+        \left(s_i^0 \land u_i^1 \land s_{i+1}^2\right) &
+        \left(s_i^1 \land u_i^1 \land s_{i+1}^2\right) &
+        \left(s_i^2 \land u_i^0 \land s_{i+1}^1\right)
+      \end{array}\right)}
+  \end{array}
+  $$
+
+  \question{
+    Caractérisez toutes les valuations satisfaisant chacune des formules suivantes :
+    \begin{enumerate}
+    \item $\varphi_u \land \varphi_{abab}$ sur l'ensemble de variables $(u)$ ;
+    \item $\varphi_s$ sur l'ensemble de variables $(s)$ ;
+    \item $\varphi_u \land \varphi_s \land \varphi_t \land \varphi_{bbaa}$ sur l'ensemble de variables $(u) \cup (s)$ ;
+    \item $\varphi_u \land \varphi_s \land \varphi_t \land \varphi_{abab}$ sur l'ensemble de variables $(u) \cup (s)$ ;
+    \end{enumerate}
+  }
+  \correction{
+    \begin{enumerate}
+    \item Une seule valuation, pour laquelle $u_0^0$, $u_1^1$, $u_2^0$ et $u_3^1$ sont vraies, conformément à $\varphi_{abab}$,
+      et toutes les autres variables sont fausses, conformément à $\varphi_u$. 
+    \item $s_0^0$ et $s_4^0$ sont vraies, donc $s_0^1$, $s_4^1$, $s_0^2$ et $s_4^2$ sont fausses. Pour $i \in \{1, 2, 3\}$,
+      il faut choisir un unique $q \in \{0, 1, 2\}$ tel que $s_i^q$ est vraie. On a donc $3^3 = 27$ valuations possibles. 
+    \item $\varphi_{bbaa}$ impose $u_0^1$, et $\varphi_s$ impose $s_0^0$. Pour $i=0$, on déduit de $\varphi_t$ que $s_1^2$ doit être vraie.
+      Pour $i=1$, $\varphi_{bbaa}$ impose $u_1^1$, mais aucune clause de $\varphi_t$ n'autorise $s_1^2 \land u_1^1$. Il n'y a donc aucune valuation possible. 
+    \item On a deux valuations possibles, selon lesquelles les variables vraies sont respectivement : 
+      \begin{itemize}
+      \item $\{u_0^0, u_1^1, u_2^0, u_3^1, s_0^0, s_1^1, s_2^0, s_3^1, s_4^0\}$
+      \item $\{u_0^0, u_1^1, u_2^0, u_3^1, s_0^0, s_1^1, s_2^2, s_3^1, s_4^0\}$
+      \end{itemize}
+    \end{enumerate}
+  }
+
+  \question{
+    On affirme que la formule $\varphi_u \land \varphi_s \land \varphi_t$ décrit exactement les
+    exécutions acceptantes de longueur 4 d'un automate fini $A$. Dessinez cet automate. 
+  }
+  \correction{
+    La formule $\varphi_u$ impose qu'à chaque étape, un unique symbole
+    de l'alphabet $\{0,1\}$ soit lu.
+    La formule $\varphi_s$ impose qu'à chaque étape, l'automate soit dans
+    un unique état, que l'état initial soit $0$ ($s_0^0$) et que l'état
+    final soit $0$ ($s_4^0$).
+    La formule $\varphi_t$ impose qu'à chaque étape, le couple
+    (état courant, symbole lu, état suivant) corresponde à une transition
+    de l'automate. Par exemple, la conjonction
+    $s_i^0 \land u_i^0 \land s_{i+1}^1$
+    encode la transition $0 \xrightarrow{0} 1$.
+    Ainsi, $A$ est l'automate suivant.
+
+    \begin{tikzpicture}[automaton, size=10mm]
+      \state[initial, accepting] (0) at (0.00, 3.00) {0};
+      \state[                  ] (1) at (2.00, 3.00) {1};
+      \state[                  ] (2) at (1.00, 4.41) {2};
+      
+      \path (0) edge[bend right] node[swap] {$0$} (1);
+      \path (0) edge             node[swap] {$1$} (2);
+      \path (1) edge             node[swap] {$1$} (0);
+      \path (1) edge[bend right] node[swap] {$1$} (2);
+      \path (2) edge[bend right] node[swap] {$0$} (0);
+      \path (2) edge             node[swap] {$0$} (1);
+    \end{tikzpicture}
+  }
+
+  \question{
+    Sur le même modèle, construire une formule qui décrit exactement les
+    exécutions acceptantes de l'automate suivant sur l'alphabet $\{0, 1\}$ et le mot $00$ : 
+    \begin{tikzpicture}[automaton, size=15mm, baseline=(0.base)]
+      \state[initial  ] (0) at (0.00, 3.00) {0};
+      \state[accepting] (1) at (2.00, 3.00) {1};
+
+      \path (0) edge[loop below] node       {$0$} (0);
+      \path (0) edge             node[swap] {$0$} (1);
+      \path (1) edge[loop below] node       {$0$} (1);
+    \end{tikzpicture}
+
+  }
+  \correction{
+    $$
+    \left(\bigwedge_{i=0}^1 \bigveeunique_{c=0}^1 u_i^c\right)
+    \land
+    u_0^0 \land u_1^0
+    \land
+    \left(\bigwedge_{i=0}^2 \bigveeunique_{q=0}^1 s_i^q\right)
+    \land
+    s_0^0 \land s_2^1
+    \land
+    \bigwedge_{i=0}^1\left(
+    \left(s_i^0 \land u_i^0 \land s_{i+1}^0\right) \lor
+    \left(s_i^0 \land u_i^0 \land s_{i+1}^1\right) \lor
+    \left(s_i^1 \land u_i^0 \land s_{i+1}^1\right)
+    \right)
+    $$
+
+    Remarque : le but étant de se convaincre qu'on peut généraliser la construction,
+    ne pas chercher à simplifier la formule, par exemple en supprimant les occurrences de $u_i^c$.
+  }
+
+  On cherche maintenant à généraliser cette construction aux machines de Turing non déterministes.
+  On rappelle que le problème \textsc{NPUniversal} suivant est \textsc{np}-difficile :
+
+  \Probleme{NPUniversal}{
+    Un triplet $\langle M, u, 1^k\rangle$ formé de :
+    \begin{itemize}
+    \item un encodage d'une machine de Turing non déterministe $M$,
+    \item un mot $u$
+    \item un entier $k$ écrit en unaire
+    \end{itemize}
+  }{
+    La machine $M$ accepte-t-elle $u$ en au plus $k$ étapes ?
+  }
+  Dans la suite de cet exercice, on fixe une instance $\langle M, u, 1^k \rangle$ de \textsc{NPUniversal}, telle que :
+  \begin{itemize}
+  \item $M = \langle \Sigma, \Gamma, \blank, Q, q_0, \{q_f\}, \rightarrow \rangle$ ;
+  \item $\Sigma = \{0, ..., \sigma\}$, $\Gamma = \{0, ..., \gamma\}$ et $\blank = \gamma$, avec $\sigma < \gamma$ ;
+  \item $Q = \{0, ..., n\}$, $q_0 = 0$ et $q_f = n$. Sans perte de généralité, on suppose que $q_f$
+    est un état acceptant absorbant : une fois cet état atteint, la configuration reste inchangée aux étapes suivantes. 
+    Ainsi, un mot est accepté en au plus $k$ étapes si, et seulement si, la machine est dans l'état $n$ à l'instant $k$ ;
+  \item $u=u_0\ldots u_{|u|-1}$, avec $|u| \le k$.
+  \end{itemize}
+  On souhaite construire une formule propositionnelle $\varphi$ satisfiable si et seulement si $M$ accepte $u$ en au plus $k$ étapes.
+  Remarquons qu'en $k$ étapes, la tête de lecture ne peut se déplacer que d'au plus $k$ cases vers la droite ou vers la gauche.
+  Il est donc suffisant de considérer un ruban de $2k+1$ cases, avec la tête de lecture initialement au centre. 
+  On construit $\varphi$ sur les variables booléennes suivantes, pour $c\in \Gamma$, $q \in Q$, $i \in \{0, ..., k\}$ et $x \in \{0, ..., 2k\}$ :
+  \begin{itemize}
+  \item $s_i^q$ signifie que la machine est dans l'état $q$ à l'instant $i$ ;
+  \item $h_{i,x}$ signifie que la tête de lecture se trouve sur la case $x$ à l'instant $i$ ;
+  \item $r_{i,x}^c$ signifie que la case $x$ contient le symbole $c$ à l'instant $i$.
+  \end{itemize}
+
+  \question{
+    Construisez les formules booléennes $\varphi_{unique}$, $\varphi_{init}$, $\varphi_{\mathit{final}}$ et $\varphi_i^t$, décrites ci-dessous. 
+    \begin{itemize}
+    \item $\varphi_{\mathit{unique}}$ impose qu'à chaque instant,
+      la machine se trouve dans un unique état, que la tête de lecture
+      se trouve sur une unique case, et que chaque case du ruban
+      contienne un unique symbole.
+    \item $\varphi_{\mathit{init}}$  impose que la configuration initiale de la machine corresponde à celle du mot $u$,
+      avec la tête de lecture sous la première lettre de $u$ et l'état initial égal à $q_0$.
+    \item $\varphi_{\mathit{final}}$ impose qu'après $k$ étapes, la machine est dans l'état $q_f$.
+    \item $\varphi_i^t$ impose que la transition $t$ est effectuée entre les configurations aux instants $i$ et $i+1$.
+      On se contentera de considérer une transition $q \xrightarrow{\smTMtransR{a}{b}} q'$, puis on expliquera
+      ce qui doit être adapté pour une transition avec un déplacement vers la gauche. On n'oubliera pas de modéliser
+      que les cases du ruban qui ne sont pas sous la tête de lecture doivent rester inchangées. 
+    \end{itemize}
+  }
+  \correction{
+    $$
+    \begin{array}{r@{\quad\eqdef\quad}l}
+      \varphi_{\mathit{unique}}
+      &\displaystyle
+      \left(\bigwedge_{i=0}^{k}\bigveeunique_{q=0}^{n}s_i^q \right)
+      \quad\land\quad
+      \left(\bigwedge_{i=0}^{k}\bigveeunique_{x=0}^{2k}h_{i,x} \right)
+      \quad\land\quad
+      \left(\bigwedge_{i=0}^{k}\bigwedge_{x=0}^{2k}\bigveeunique_{c=0}^{\gamma}r_{i,x}^c \right)
+      \\
+      \varphi_{\mathit{init}}
+      &\displaystyle
+      s_0^0
+      \quad\land\quad
+      h_{0,k}
+      \quad\land\quad
+      \left(\bigwedge_{x=0}^{k-1} r_{0,x}^{\gamma}\right)
+      \quad\land\quad
+      \left(\bigwedge_{x=k}^{k+|u|-1} r_{0,x}^{u_{x-k}}\right)
+      \quad\land\quad
+      \left(\bigwedge_{x=k+|u|}^{2k} r_{0,x}^{\gamma}\right)
+      \\
+      \varphi_{\mathit{final}}
+      &\displaystyle
+      s_k^n
+      \\
+      \varphi_i^t
+      &\displaystyle
+      \bigvee_{x=k-i}^{k+i} \left(
+      \begin{array}{@{}r@{~}c@{~\land~}c@{~\land~}c}
+        &
+        s_i^q &
+        h_{i,x} &
+        r_{i,x}^a
+        \\\land&
+        s_{i+1}^{q'} &
+        h_{i+1,x+1} &
+        r_{i+1,x}^b
+      \end{array}
+      \quad\land\quad
+      \bigwedge_{\substack{y=0\\y\ne x}}^{2k}
+      \bigwedge_{c=0}^{\gamma}
+      \left(r_{i,y}^c\Rightarrow r_{i+1,y}^c\right)
+      \right)
+    \end{array}
+    $$
+    Pour une transition vers la gauche, il suffit de remplacer $h_{i+1,x+1}$ par $h_{i+1,x-1}$.
+  }
+
+  On peut maintenant définir la formule booléenne
+  $\displaystyle\varphi \eqdef \varphi_{\mathit{unique}} \land \varphi_{\mathit{init}} \land \varphi_{\mathit{final}} \land \bigwedge_{i=0}^{k-1}\bigvee_{t \in \rightarrow} \varphi_i^t$.
+  On remarque que, par construction, $\varphi$ est satisfiable si, et seulement si, $M$ accepte $u$ en au plus $k$ étapes. 
+
+  \question{
+    Calculez une borne asymptotique sur la taille de la formule
+    $\varphi$, en fonction de $k$, $n$, $\gamma$, et du nombre $T$ de transitions dans $M$. 
+  }
+  \correction{
+    $$
+    \begin{array}{r@{~\in~}l@{\quad}r@{~\in~}l}
+      |\varphi_{\mathit{unique}}| & \mathcal{O}(kn^2+k^3+k^2\gamma^2) &
+      |\varphi_i^t|            & \mathcal{O}(k^2\gamma)            \\
+      |\varphi_{\mathit{init}}|   & \mathcal{O}(k)                   &
+      |\varphi_{\mathit{final}}|  & \mathcal{O}(1)                   \\
+      |\varphi|                & \mathcal{O}(kn^2 + k^2 \gamma^2 + k^3 \gamma T)
+    \end{array}
+    $$
+  }
+  \question{
+    En déduire que
+    $\textsc{NPUniversal} \le_P \textsc{prop-sat}$.
+    Que peut-on en conclure sur la complexité de \textsc{prop-sat} ?
+  }
+  \correction{
+    $\varphi$ est de taille polynomiale par rapport à la taille de $\langle M, u, 1^k \rangle$, et $\varphi$ peut être calculée en temps polynomial.
+    On peut donc généraliser la transformation en une réduction polynomiale de \textsc{NPUniversal} vers \textsc{prop-sat}.
+    Or on sait que \textsc{NPUniversal} est NP-difficile, donc \textsc{prop-sat} est NP-difficile.
+    Par ailleurs, il est facile de montrer que \textsc{prop-sat} est dans NP, donc \textsc{prop-sat} est NP-complet.
+  }
+
+\end{exercice}
+
+\endgroup
+\endinput

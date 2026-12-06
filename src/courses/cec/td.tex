@@ -18,6 +18,10 @@
 \maketitlepage
 \typesession[TD]{Travaux Dirigés}
 
+\session{Sudoku}
+\input{limits/complexity/sudoku}
+
+
 
 \session{Automates finis}
 \input{lexing/automata_recall/determinisation}
@@ -66,13 +70,18 @@
 \input{turing_machine/nondeterministic/executions}
 \input{turing_machine/nondeterministic/mtnd}
  
+ 
+\session{Le problème de correspondance de Post borné}
+\input{turing_machine/nondeterministic/pcp}
+ 
+ 
 \ifnotcorrection{\newpage}~
-\session{Confluence d'un système de réécriture}
-\input{limits/computability/confluence} 
- 
- 
 \session{Intersection de langages algébriques}
 \input{limits/computability/intersection}
+ 
+ 
+\session{Confluence d'un système de réécriture}
+\input{limits/computability/confluence} 
  
  
 \session{Introduction à la complexité}
@@ -81,18 +90,19 @@
 \input{limits/complexity/complexity_algo}
  
  
-\session{Le problème de correspondance de Post borné}
-\input{turing_machine/nondeterministic/pcp}
- 
- 
-\ifnotcorrection{\newpage}~
+%\ifnotcorrection{\newpage}~
 \session{Le problème des circuits hamiltoniens}
 \input{limits/complexity/hamiltonian}
  
  
-\session{Ensembles stables d'un graphe}
-\input{limits/complexity/independent}
+\session{Théorème de Cook-Levin}
+\input{limits/complexity/cook_levin}
+
+
+%\session{Ensembles stables d'un graphe}
+%\input{limits/complexity/coloring}
 
 \end{document}
 
 \endinput
+%\input{reductions/complexity/independent}

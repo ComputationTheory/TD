@@ -1,0 +1,205 @@
+% SPDX-License-Identifier: CC-BY-SA-4.0
+% Author: Matthieu Perrin
+
+\begingroup
+
+\SetKwFunction{Solve}{Resoudre}
+\SetKwFunction{Verify}{Verifie}
+\SetKwFunction{Fill}{Completer}
+
+\begin{exercice}[Résolution d'une grille de Sudoku]
+
+  On considère le problème de décision suivant :
+
+  \Probleme{Sudoku}{
+    Une grille de $n^2 \times n^2$ cases, dont certaines
+    contiennent un entier de $\{1,\ldots,n^2\}$.
+  }{
+    Peut-on remplir les cases vides de manière que :
+    \begin{itemize}
+    \item chaque entier de $\{1,\ldots,n^2\}$ apparaisse exactement
+      une fois sur chaque ligne ;
+    \item chaque entier apparaisse exactement une fois dans chaque
+      colonne ;
+    \item chaque entier apparaisse exactement une fois dans chacun
+      des $n^2$ blocs de $n\times n$ cases ;
+    \item les valeurs initialement présentes ne soient pas modifiées ?
+    \end{itemize}
+  }
+
+  Dans le Sudoku classique, $n=3$. On considérera également des
+  grilles plus petites, avec $n=2$.
+
+  \begin{questions}
+  \item Déterminez si les deux instances suivantes sont positives
+    ou négatives. Justifiez vos réponses.
+
+    \[
+    G_1 =
+    \left(
+    \begin{array}{cc|cc}
+      1 &   &   & 4\\
+        & 4 & 1 &  \\
+      \hline
+        & 1 & 4 &  \\
+      4 &   &   & 1
+    \end{array}
+    \right)
+    \qquad
+    G_2 =
+    \left(
+    \begin{array}{cc|cc}
+      1 & 2 & 3 &  \\
+        &   &   & 4\\
+      \hline
+        &   &   &  \\
+        &   &   &
+    \end{array}
+    \right).
+    \]
+
+  \item Proposez un algorithme qui, étant donné une instance $G$
+    de Sudoku et une grille complète $S$, vérifie si $S$ est une
+    solution de $G$.
+    Analysez sa complexité temporelle dans le pire cas, en
+    fonction de $n$.
+  \end{questions}
+
+  On cherche maintenant à résoudre le problème par une recherche
+  exhaustive. On considère l'algorithme récursif suivant, où
+  $\textsc{Verifie}$ est l'algorithme de la question précédente.
+
+  \begin{algorithm}[H]
+    \Fun{\Solve{$G$}}{
+      $S \gets G$\;
+      \Return \Fill{$G,S$}\;
+    }
+    \Fun{\Fill{$G,S$}}{
+      \eIf{$S$ ne contient aucune case vide}{
+        \Return \Verify{$G,S$}\;
+      }{
+        Choisir une case vide $c$ de $S$\;
+        \For{$v \gets 1$ \KwTo $n^2$}{
+          $S[c] \gets v$\;
+          \If{\Fill{$G,S$}}{
+            \Return vrai\;
+          }
+        }
+        $S[c] \gets \text{vide}$\;
+        \Return faux\;
+      }
+    }
+  \end{algorithm}
+
+  \begin{questions}
+  \item Expliquez le fonctionnement de cet algorithme.
+    Justifiez qu'il détermine si une instance de Sudoku est
+    positive ou négative.
+
+  \item Donnez une borne sur sa complexité temporelle dans le
+    pire cas, en fonction de $n$.
+    Cet algorithme est-il polynomial en la taille de l'instance ?
+  \end{questions}
+
+  On cherche maintenant à améliorer cet algorithme en exploitant
+  les contraintes du Sudoku pour éviter certaines recherches inutiles.
+
+  \begin{questions}
+  \item Proposez plusieurs règles permettant de déterminer avec
+    certitude la valeur d'une case vide, sans faire d'hypothèse
+    sur les autres cases.
+
+  \item Modifiez l'algorithme précédent pour appliquer ces règles
+    avant d'effectuer un choix, et pour abandonner une recherche
+    dès qu'une contradiction est détectée.
+
+  \item Ces améliorations permettent-elles de garantir que
+    l'algorithme résout toutes les instances en temps polynomial ?
+    Peut-on en conclure qu'il n'existe aucun algorithme polynomial
+    pour résoudre le Sudoku ?
+  \end{questions}
+
+\end{exercice}
+
+\endgroup
+\endinput
+
+
+
+\begin{exercice}[Sudoku]
+  Le Sudoku est un jeu de logique qui consiste à remplir une grille
+  de $9 \times 9$ cases avec les chiffres de 1 à 9, en respectant
+  les contraintes suivantes :
+  \begin{itemize}
+  \item Chaque chiffre apparaît exactement une fois sur chaque ligne.
+  \item Chaque chiffre apparaît exactement une fois dans chaque colonne.
+  \item Chaque chiffre apparaît exactement une fois dans chacun des
+    neuf blocs de $3 \times 3$ cases.
+  \end{itemize}
+  Certaines cases sont initialement remplies et ne peuvent pas être
+  modifiées. Le but est de compléter la grille en respectant
+  toutes les contraintes.
+ 
+  \begin{questions}
+  \item Proposez plusieurs règles permettant de déterminer avec
+    certitude le contenu de certaines cases d'une grille incomplète,
+    sans avoir à faire d'hypothèse sur les cases restantes.
+ 
+  \item Proposez un algorithme qui applique ces règles jusqu'à ce
+    qu'aucune d'entre elles ne permette de remplir une nouvelle case.
+    Cet algorithme termine-t-il nécessairement ?
+ 
+  \item Votre algorithme permet-il de résoudre toutes les grilles
+    de Sudoku qui possèdent une solution ?
+    Proposez des améliorations possibles.
+  \end{questions}
+ 
+  On envisage maintenant une autre stratégie : lorsqu'aucune règle
+  ne permet de progresser, on choisit une case vide et on essaie
+  successivement les différentes valeurs possibles. Si un choix
+  conduit à une contradiction, on revient en arrière pour essayer
+  une autre valeur.
+ 
+  On considère l'algorithme suivant :
+ 
+  \begin{algorithm}[H]
+    \Fun{\Solve($G$)}{
+      \If{toutes les cases de $G$ sont remplies}{
+        \Return \True
+      }
+      Choisir une case vide $c$ de $G$\;
+      \For{$v \gets 1$ \To $9$}{
+        \If{placer $v$ dans $c$ ne viole aucune contrainte}{
+          $G[c] \gets v$\;
+          \If{\Solve($G$)}{
+            \Return \True
+          }
+          $G[c] \gets \text{vide}$\;
+        }
+      }
+      \Return \False
+    }
+  \end{algorithm}
+ 
+  \begin{questions}
+  \item Expliquez pourquoi cet algorithme détermine si une grille
+    de Sudoku possède une solution.
+ 
+  \item On généralise le Sudoku à des grilles de $n^2 \times n^2$
+    cases, contenant les entiers de $1$ à $n^2$, et divisées en
+    blocs de $n \times n$ cases.
+    Adaptez l'algorithme précédent et donnez une borne sur sa
+    complexité temporelle dans le pire cas, en fonction de $n$.
+ 
+  \item Proposez un algorithme qui, étant donné une grille de Sudoku
+    partiellement remplie et une grille complète, vérifie que
+    cette dernière est une solution valide.
+    Justifiez que sa complexité temporelle est polynomiale en
+    la taille de la grille.
+ 
+  \item Comparez les complexités des algorithmes de recherche et
+    de vérification d'une solution. Peut-on en déduire qu'il
+    n'existe pas d'algorithme polynomial pour résoudre le Sudoku ?
+  \end{questions}
+\end{exercice}
+
