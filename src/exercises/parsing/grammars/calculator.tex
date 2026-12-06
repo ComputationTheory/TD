@@ -33,7 +33,7 @@
   \begin{questions}
 
   \item La figure suivante montre l'AST associé à la chaîne $a \times b \times c + a \times (b + c)$.
-    $$\begin{tikzpicture}[tree]
+    $$\begin{tikzpicture}[tree, y=7mm]
     \tree{$+$}{
       \tree{$\times$}{
         \tree{$\times$}{
@@ -53,7 +53,7 @@
   \end{tikzpicture}$$
     
   \item La figure suivante montre l'arbre de dérivation associé à la chaîne $a \times b \times c + a \times (b + c)$.
-    $$\begin{tikzpicture}[tree]
+    $$\begin{tikzpicture}[tree, y=7mm]
     \tree{$S$}{\tree{$\mathit{somme}$}{
         \tree{$\mathit{somme}$}{\tree{$\mathit{produit}$}{
             \tree{$\mathit{produit}$}{
@@ -97,7 +97,7 @@
     \end{array} \right\}\;\rangle
   \end{array}$
 
-    $$\begin{tikzpicture}[tree]
+    $$\begin{tikzpicture}[tree, y=7mm]
     \tree{$S$}{\tree{$\mathit{somme}$}{\tree{$\mathit{produit}$}{
           \tree{$\mathit{produit}$}{
             \tree{$\mathit{facteur}$}{\tree{$\mathit{terme}$}{\tree[xshift=1]{$\mathit{a}$}{}}}

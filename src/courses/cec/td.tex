@@ -20,75 +20,78 @@
 
 
 \session{Automates finis}
-\input{languages/automata/determinisation}
-\input{languages/automata/write_automata}
-\input{languages/automata/complexity}
+\input{lexing/automata_recall/determinisation}
+\input{lexing/automata_recall/write_automata}
+\input{lexing/automata_recall/complexity}
  
- 
-\session{Automates à pile}
-\input{languages/pushdown/definitions}
-\input{languages/pushdown/write_pushdown}
- 
- 
+
+%\session{Automates à pile}
+%\input{parsing/pushdown/definitions}
+%\input{parsing/pushdown/write_pushdown}
+%\annexesession
+%\input{parsing/pushdown/revision}
+%\input{parsing/pushdown/challenge}
+
+
 \session{Analyse des grammaires contextuelles}
-\input{languages/grammars/brute_force}
-\input{languages/grammars/general}
+\input{foundations/chomsky/brute_force}
+\input{foundations/chomsky/general}
  
  
 \session{La hiérarchie de Chomsky}
-\input{languages/chomsky/copy}
-\input{languages/chomsky/types}
+\input{foundations/chomsky/copy}
+\input{foundations/chomsky/types}
  
  
 \session{Encodage des problèmes}
-\input{languages/encoding/encoding}
+\input{foundations/encoding/encoding}
  
  
 \session{Machines de Turing déterministes}
-\input{turingmachines/definitions/executions}
-\input{turingmachines/definitions/languages}
-\input{turingmachines/definitions/exploration}
+\input{turing_machine/definitions/executions}
+\input{turing_machine/definitions/languages}
+\input{turing_machine/definitions/exploration}
  
  
 \session{Expressivité des machines de Turing}
-\input{turingmachines/expressiveness/at}
-\input{turingmachines/expressiveness/models}
+\input{turing_machine/expressiveness/at}
+\input{turing_machine/expressiveness/models}
  
  
 \session{Thèse de Church-Turing}
-\input{turingmachines/church/imp}
+\input{turing_machine/church/imp}
  
  
 \session{Machines de Turing non déterministes}
-\input{turingmachines/nondeterministic/executions}
-\input{turingmachines/nondeterministic/mtnd}
+\input{turing_machine/nondeterministic/executions}
+\input{turing_machine/nondeterministic/mtnd}
  
 \ifnotcorrection{\newpage}~
 \session{Confluence d'un système de réécriture}
-\input{reductions/computability/confluence} 
+\input{limits/computability/confluence} 
  
  
 \session{Intersection de langages algébriques}
-\input{reductions/computability/intersection}
+\input{limits/computability/intersection}
  
  
 \session{Introduction à la complexité}
-\input{reductions/complexity/definitions}
+\input{limits/complexity/definitions}
 \newpage
-\input{reductions/complexity/complexity_algo}
+\input{limits/complexity/complexity_algo}
  
  
 \session{Le problème de correspondance de Post borné}
-\input{turingmachines/nondeterministic/pcp}
+\input{turing_machine/nondeterministic/pcp}
  
  
 \ifnotcorrection{\newpage}~
 \session{Le problème des circuits hamiltoniens}
-\input{reductions/complexity/hamiltonian}
+\input{limits/complexity/hamiltonian}
  
  
 \session{Ensembles stables d'un graphe}
-\input{reductions/complexity/independant}
+\input{limits/complexity/independent}
 
 \end{document}
 

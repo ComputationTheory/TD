@@ -303,64 +303,66 @@
 
 \end{corrections}
 
-\begin{corrections}
-
-  \begin{questions}
-  \item {\small
-    \begin{tabular}[t]{| l | c c c c |}
-      \hline
-      & A & B & C  & D \\
-      \hline
-      Accessible          & $\{1,2,3,4\}$ & $\{1, 2, 3, 4, 5, 7\}$  & $\{1, 2, 3, 4, 5, 6\}$  & $\{1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11\}$ \\
-      Inaccessible        & $\emptyset$   & $\{6\}$                 & $\emptyset$             & $\emptyset$                             \\
-      Co-accessible       & $\{1,2,3,4\}$ & $\{1, 2, 5\}$           & $\{1, 2, 3, 6\}$        & $\{1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11\}$ \\
-      Stérile             & $\emptyset$   & $\{3, 4, 6, 7\}$        & $\{4, 5\}$              & $\emptyset$                             \\
-      Utile               & $\{1,2,3,4\}$ & $\{1, 2, 5\}$           & $\{1, 2, 3, 6\}$        & $\{1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11\}$ \\
-      Inutile             & $\emptyset$   & $\{3, 4, 6, 7\}$        & $\{4, 5\}$              & $\emptyset$                             \\
-      Complet             & oui           & non                     & non                     & non                                     \\
-      Emondé              & oui           & non                     & non                     & oui                                     \\
-      Unitaire            & oui           & oui                     & oui                     & oui                                     \\
-      Standard            & non           & oui                     & non                     & oui                                     \\
-      Normalisé           & non           & non                     & non                     & non                                     \\
-      $\varepsilon$-libre & oui           & oui                     & oui                     & non                                     \\
-      Déterministe        & oui           & non                     & non                     & non                                     \\
-      \hline
-  \end{tabular}}
-  \item 
-    \begin{minipage}[t]{.4\textwidth}
-      $B$ sur l'alphabet $\{a,b,c,d\}$ :\\
-
-      \scalebox{.9}{\begin{tikzpicture}[shorten >=1pt,node distance=1.7cm,on grid,auto]
-          \node[state, initial, initial text=, accepting] (1)              {$1$}; 
-          \node[state, accepting]                         (2) [right=of 1] {$2$}; 
-          \node[state, accepting]                         (5) [below=of 2] {$5$}; 
-
-          \path[-latex] (2) edge[loop above, looseness=5] node {$a$}    (2);
-          \path[-latex] (5) edge[loop below, looseness=5] node {$b, c$}    (5);
-          \path[-latex] (1) edge node {$a$} (2);
-          \path[-latex] (1) edge node[swap] {$b, c$} (5);
-          \path[-latex] (2) edge[bend left=6mm] node {$b$} (5);
-          \path[-latex] (5) edge[bend left=6mm] node {$a$} (2);
-      \end{tikzpicture}}
-    \end{minipage}%
-    \begin{minipage}[t]{.4\textwidth}
-      $C$ sur l'alphabet $\{0,1,2,3,4,5,6,7,8,9\}$ :\\
-      \scalebox{.9}{\begin{tikzpicture}[shorten >=1pt,node distance=1.7cm,on grid,auto]
-          \node[state, initial, initial text=, accepting] (1)              {$1$}; 
-          \node[state]                                    (2) [right=of 1] {$2$}; 
-          \node[state]                                    (3) [right=of 2] {$3$}; 
-          \node[state, accepting]                         (6) [below=of 3] {$6$}; 
-
-          \path[-latex] (1) edge[loop above, looseness=5] node {$0$}    (1);
-          \path[-latex] (1) edge node {$1$} (2);
-          \path[-latex] (2) edge node {$0$} (3);
-          \path[-latex] (3) edge[bend left=6mm] node {$0$} (6);
-          \path[-latex] (6) edge[bend left=6mm] node {$0$} (3);
-      \end{tikzpicture}}
-    \end{minipage}
-  \end{questions}
-
-\end{corrections}
-
 \endgroup
 \endinput
+
+
+
+%\begin{corrections}
+% 
+%  \begin{questions}
+%  \item {\small
+%    \begin{tabular}[t]{| l | c c c c |}
+%      \hline
+%      & A & B & C  & D \\
+%      \hline
+%      Accessible          & $\{1,2,3,4\}$ & $\{1, 2, 3, 4, 5, 7\}$  & $\{1, 2, 3, 4, 5, 6\}$  & $\{1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11\}$ \\
+%      Inaccessible        & $\emptyset$   & $\{6\}$                 & $\emptyset$             & $\emptyset$                             \\
+%      Co-accessible       & $\{1,2,3,4\}$ & $\{1, 2, 5\}$           & $\{1, 2, 3, 6\}$        & $\{1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11\}$ \\
+%      Stérile             & $\emptyset$   & $\{3, 4, 6, 7\}$        & $\{4, 5\}$              & $\emptyset$                             \\
+%      Utile               & $\{1,2,3,4\}$ & $\{1, 2, 5\}$           & $\{1, 2, 3, 6\}$        & $\{1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11\}$ \\
+%      Inutile             & $\emptyset$   & $\{3, 4, 6, 7\}$        & $\{4, 5\}$              & $\emptyset$                             \\
+%      Complet             & oui           & non                     & non                     & non                                     \\
+%      Emondé              & oui           & non                     & non                     & oui                                     \\
+%      Unitaire            & oui           & oui                     & oui                     & oui                                     \\
+%      Standard            & non           & oui                     & non                     & oui                                     \\
+%      Normalisé           & non           & non                     & non                     & non                                     \\
+%      $\varepsilon$-libre & oui           & oui                     & oui                     & non                                     \\
+%      Déterministe        & oui           & non                     & non                     & non                                     \\
+%      \hline
+%  \end{tabular}}
+%  \item 
+%    \begin{minipage}[t]{.4\textwidth}
+%      $B$ sur l'alphabet $\{a,b,c,d\}$ :\\
+% 
+%      \scalebox{.9}{\begin{tikzpicture}[shorten >=1pt,node distance=1.7cm,on grid,auto]
+%          \node[state, initial, initial text=, accepting] (1)              {$1$}; 
+%          \node[state, accepting]                         (2) [right=of 1] {$2$}; 
+%          \node[state, accepting]                         (5) [below=of 2] {$5$}; 
+% 
+%          \path[-latex] (2) edge[loop above, looseness=5] node {$a$}    (2);
+%          \path[-latex] (5) edge[loop below, looseness=5] node {$b, c$}    (5);
+%          \path[-latex] (1) edge node {$a$} (2);
+%          \path[-latex] (1) edge node[swap] {$b, c$} (5);
+%          \path[-latex] (2) edge[bend left=6mm] node {$b$} (5);
+%          \path[-latex] (5) edge[bend left=6mm] node {$a$} (2);
+%      \end{tikzpicture}}
+%    \end{minipage}%
+%    \begin{minipage}[t]{.4\textwidth}
+%      $C$ sur l'alphabet $\{0,1,2,3,4,5,6,7,8,9\}$ :\\
+%      \scalebox{.9}{\begin{tikzpicture}[shorten >=1pt,node distance=1.7cm,on grid,auto]
+%          \node[state, initial, initial text=, accepting] (1)              {$1$}; 
+%          \node[state]                                    (2) [right=of 1] {$2$}; 
+%          \node[state]                                    (3) [right=of 2] {$3$}; 
+%          \node[state, accepting]                         (6) [below=of 3] {$6$}; 
+% 
+%          \path[-latex] (1) edge[loop above, looseness=5] node {$0$}    (1);
+%          \path[-latex] (1) edge node {$1$} (2);
+%          \path[-latex] (2) edge node {$0$} (3);
+%          \path[-latex] (3) edge[bend left=6mm] node {$0$} (6);
+%          \path[-latex] (6) edge[bend left=6mm] node {$0$} (3);
+%      \end{tikzpicture}}
+%    \end{minipage}
+%  \end{questions}
+% 
+%\end{corrections}

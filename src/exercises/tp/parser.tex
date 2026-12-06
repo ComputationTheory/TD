@@ -1,0 +1,367 @@
+% SPDX-License-Identifier: CC-BY-SA-4.0
+% Author: Matthieu Perrin
+
+\begingroup
+
+\begin{description}
+\item[Code de départ associé :] \url{https://github.com/ComputationTheory/TP-parser}.
+\end{description}
+
+CUP (\emph{Constructor of Useful Parsers}) est un générateur d'analyseurs
+syntaxiques pour Java, conceptuellement proche de Bison ou Yacc développés pour C/C++.
+Il prend en entrée un fichier décrivant une grammaire algébrique
+compatible avec les analyseurs ascendants (bottom-up) de type LR(1)
+(\emph{Left-to-right scanning, constructing a Rightmost derivation in reverse}),
+et génère une classe Java \texttt{parser} capable d'analyser un flux de tokens.
+
+CUP est généralement utilisé en combinaison avec JFlex : JFlex découpe
+le flux de caractères en tokens, et l'analyseur CUP consomme ces tokens
+pour vérifier qu'ils suivent la grammaire et éventuellement calculer
+une valeur (évaluation d'expression, construction d'AST, etc.).
+
+Dans ce TP, nous apprendrons à écrire un fichier \texttt{.cup} décrivant une grammaire,
+générer un analyseur Java à l'aide de CUP,
+et associer des actions sémantiques aux règles de grammaire pour construire des valeurs.
+
+\begin{exercice}[Mise en place]
+
+  Un exemple de programme utilisant CUP est fourni dans le dépôt.
+  Il servira de base aux exercices suivants. Nous allons commencer par le
+  télécharger, générer les analyseurs et compiler le projet.
+
+  \begin{questions}
+  \item Clonez le dépôt :
+    \begin{lstlisting}[gobble=6, language=bash]
+      git clone https://github.com/LangagesEtAutomates/lea-tp3-parser
+      cd lea-tp3-parser
+    \end{lstlisting}
+
+  \item Générez le lexer JFlex, l'analyseur CUP et compilez le projet :
+    \begin{lstlisting}[gobble=6, language=bash]
+      ant compile
+    \end{lstlisting}
+    Vérifiez que CUP a bien généré des fichiers
+    \lstinline{gen/lea/Parser.java} et 
+    \lstinline{gen/lea/Terminal.java}.
+
+  \item Lancez les tests :
+    \begin{lstlisting}[gobble=6, language=bash]
+      ant test
+    \end{lstlisting}
+    Les tests de \texttt{LexerTest} doivent passer, et les autres peuvent échouer.
+    
+  \item Lancez le programme :
+    \begin{lstlisting}[gobble=6, language=bash]
+      ant run
+    \end{lstlisting}
+
+    Il s'agit d'une calculatrice en notation polonaise inversée, c'est-à-dire où les opérateurs sont utilisés en mode postfixe.
+    Testez-le en saisissant quelques expressions dans le terminal : 
+    \begin{lstlisting}[gobble=6]
+      42            // Sortie attendue : 42
+      1 2 +         // Sortie attendue : 3   (1+2)
+      2 3 * 4 5 * + // Sortie attendue : 26  (2*3 + 4*5)
+    \end{lstlisting}
+  \end{questions}
+
+  \paragraph{Architecture du programme}
+  L'entrée du programme est la méthode \lstinline|Main.main|, qui
+  crée, pour chaque ligne lue sur l'entrée standard, un \lstinline|lexer|
+  de type \lstinline|Lexer| (généré par JFlex)
+  et un \lstinline|parser| de type \lstinline|Parser| (généré par CUP).
+
+  Les tokens utilisés par JFlex et CUP pour communiquer sont des objets de type
+  \lstinline|java_cup.runtime.Symbol|. Chaque appel à \lstinline|lexer.yylex()|
+  retourne un tel objet, contenant le type du token (par exemple
+  \lstinline|Terminal.NUMBER| ou \lstinline|Terminal.PLUS|) et, éventuellement,
+  une valeur associée (par exemple un entier). Le parseur CUP
+  (\lstinline|Parser.parse()|) consomme ces \lstinline|Symbol| successifs
+  pour appliquer les règles de la grammaire et calculer le résultat final.
+
+  \begin{questions}
+  \item L'analyseur lexical est déjà donné dans le fichier \lstinline{src/lea/Lexer.flex}.
+    Lisez le fichier et identifiez les motifs reconnus. 
+  \end{questions}
+  
+  La méthode \lstinline|Parser.parse()| se charge ensuite d'appeler
+  autant de fois \lstinline|lexer.yylex()| que nécessaire pour analyser la
+  ligne et calculer le résultat de l'expression.
+
+  L'architecture du programme est résumée par le diagramme de séquence suivant :
+  \begin{center}
+    \begin{tikzpicture}[x=50mm, y=6mm]
+      \draw (1,0) node[draw] (Lexer)  {\texttt{Lexer}}        edge[dashed, ->] +(0,-11);
+      \draw (2,0) node[draw] (Parser) {\texttt{Parser}}       edge[dashed, ->] +(0,-11);
+      \draw (3,0) node[draw] (Main)   {\texttt{Main}}         edge[dashed, ->] +(0,-11);
+
+      \node[draw, fill=black!10, minimum width=3mm, fit={(Main|-0,-1)(Main|-0,-10)},    inner sep=0pt, outer sep=0pt] (main)  {};
+      \node[draw, fill=black!10, minimum width=3mm, fit={(Parser|-0,-2)(Parser|-0,-9)}, inner sep=0pt, outer sep=0pt] (parse) {};
+      \node[draw, fill=black!10, minimum width=3mm, fit={(Lexer|-0,-3)(Lexer|-0,-4)},   inner sep=0pt, outer sep=0pt] (yylex1) {};
+      \node[draw, fill=black!10, minimum width=3mm, fit={(Lexer|-0,-5)(Lexer|-0,-6)},   inner sep=0pt, outer sep=0pt] (yylex2) {};
+      \node[draw, fill=black!10, minimum width=3mm, fit={(Lexer|-0,-7)(Lexer|-0,-8)},   inner sep=0pt, outer sep=0pt] (yylex3) {};
+      
+      \path[-latex] (main.west |- parse.north)   edge node[above]{\texttt{parseInt()}}           (parse.north east) {};
+      \path[-latex] (parse.west |- yylex1.north) edge node[above]{\texttt{yylex()}}           (yylex1.north east) {};
+      \path[-latex] (yylex1.south east)          edge node[above]{\texttt{Symbol(NUMBER, 1)}} (parse.west |- yylex1.south) {};
+      \path[-latex] (parse.west |- yylex2.north) edge node[above]{\texttt{yylex()}}           (yylex2.north east) {};
+      \path[-latex] (yylex2.south east)          edge node[above]{\texttt{Symbol(NUMBER, 2)}} (parse.west |- yylex2.south) {};
+      \path[-latex] (parse.west |- yylex3.north) edge node[above]{\texttt{yylex()}}           (yylex3.north east) {};
+      \path[-latex] (yylex3.south east)          edge node[above]{\texttt{Symbol(PLUS)}}      (parse.west |- yylex3.south) {};
+      \path[-latex] (parse.south east)           edge node[above]{\texttt{3}}                 (main.west |- parse.south) {};
+    \end{tikzpicture}
+  \end{center}
+  
+  \paragraph{Structure d'un fichier CUP}
+  La première partie du fichier \emph{CUP} contient du code Java
+  qui sera recopié tel quel dans le fichier généré.
+  On y place généralement la déclaration de package, les \emph{imports}
+  et d'éventuelles déclarations de variables, classes utilitaires
+  ou méthodes employées dans les actions sémantiques.
+  
+  La deuxième partie regroupe les déclarations de \emph{terminaux} et de
+  \emph{non-terminaux}. On y trouve trois formes courantes :
+  \begin{itemize}
+  \item \lstinline|terminal PLUS, MINUS;| déclare les symboles terminaux
+    \lstinline|PLUS| et \lstinline|MINUS|.
+    Les terminaux définissent l'alphabet de la grammaire et
+    correspondent aux tokens produits par le lexer.
+    CUP génère automatiquement un fichier \lstinline|build/lea/Terminal.java|
+    qui associe un entier unique à chaque symbole terminal.
+
+  \item \lstinline|terminal Integer NUMBER;| déclare le terminal typé
+    \lstinline|NUMBER| : les tokens portant ce symbole transportent
+    une valeur de type \lstinline|Integer| dans le champ \lstinline|value|
+    de \lstinline|java_cup.runtime.Symbol|.
+
+  \item
+    \lstinline|non terminal Integer expr;| déclare le non-terminal
+    \lstinline|expr| en précisant qu'il produit une valeur de type
+    \lstinline|Integer|.
+  \end{itemize}
+
+  La troisième partie contient les règles de la grammaire.
+  Chaque règle associe un non-terminal à une ou plusieurs productions, et
+  peut inclure une \emph{action sémantique} : un bloc de code Java entre
+  \lstinline|{:| et \lstinline|:}| qui sera exécuté lorsque la production
+  est réduite. La structure générale est de la forme :\\
+  \texttt{non-terminal ::= production1 \{ action1; \} | production2 \{ action2; \} ;}
+  
+  L'exemple ci-dessous correspond à la grammaire
+  $S \rightarrow N \mid S S +$, où $N$ représente un entier :
+  \begin{lstlisting}
+    expr ::= NUMBER:n                  {: RESULT = n; :}
+    |        expr:left expr:right PLUS {: RESULT = left + right; :}
+    ;
+  \end{lstlisting}
+
+  Dans une action CUP, la variable \texttt{RESULT} représente la valeur
+  sémantique du non-terminal dont on applique la règle.
+  Ici, \lstinline|RESULT| représente la valeur associée au non-terminal
+  \lstinline|expr| pour la règle en cours d'application.
+  Son type est \texttt{Integer}, conformément à la déclaration de \lstinline|expr|.
+  Après chaque symbole, \texttt{:nom} permet de donner un nom
+  à sa valeur sémantique, afin de pouvoir l'utiliser dans les actions.
+
+  \begin{questions}
+  \item Testez le programme avec les expressions suivantes,
+    et dessinez les arbres de dérivation des résultats :
+    \begin{lstlisting}
+      1 2 4 + +  // Sortie attendue : 7
+      10 2 + 3 * // Sortie attendue : 36
+    \end{lstlisting}
+  \end{questions}
+  \begin{corrections}
+  \vspace{-3mm}
+  \begin{center}
+    \begin{tikzpicture}[tree, x=10mm, y=7mm]
+      \tree{\texttt{expr}}{
+        \tree{\texttt{expr}}{\tree{$1$}{}}
+        \tree{\texttt{expr}}{
+          \tree{$2$}{}
+          \tree{$4$}{}
+          \tree{$+$}{}
+        }
+        \tree{$+$}{}
+      }
+    \end{tikzpicture}
+    \quad
+    \begin{tikzpicture}[tree, x=10mm, y=7mm]
+      \tree{\texttt{expr}}{
+        \tree{\texttt{expr}}{
+          \tree{$10$}{}
+          \tree{$2$}{}
+          \tree{$+$}{}
+        }
+        \tree{\texttt{expr}}{\tree{$3$}{}}
+        \tree{$*$}{}
+      }
+    \end{tikzpicture}
+  \end{center}
+  \vspace{-3mm}
+  \end{corrections}
+  
+\end{exercice}
+
+\begin{exercice}[Langage de Dyck]
+
+  On rappelle que le langage de Dyck sur les crochets est défini par la grammaire suivante. 
+  $$\langle \{[,]\}, \{S\}, S, \{S \rightarrow \varepsilon \mid S [ S ] \} \rangle.$$
+  Les terminaux \verb|CRO_G| et \verb|CRO_D| sont déjà déclarés dans l'analyseur lexical
+  pour reconnaître les crochets gauche et droit. 
+  
+  \begin{questions}
+  \item Modifiez la grammaire pour que le non-terminal \texttt{dyck} reconnaisse le langage de Dyck.
+    
+  \item Modifiez les actions associées aux règles de la grammaire
+    pour calculer le nombre maximal de crochets imbriqués dans
+    la chaîne. Par exemple, l'analyse de la chaîne \verb|[[[[]]][[]]]|
+    devra retourner \verb|4|.
+  \end{questions}
+
+  \emph{Remarque :} pour reconnaître le mot vide $\varepsilon$, il suffit de laisser le membre droit vide.
+  Par exemple, la règle \texttt{dyck} du code de départ reconnaît le langage neutre. 
+  \begin{lstlisting}
+    dyck ::= /* epsilon */ ;
+  \end{lstlisting}
+
+\end{exercice}
+\begin{corrections}
+  \begin{lstlisting}
+    dyck ::= /* epsilon */               {: RESULT = 0; :}
+           | dyck:d1 CRO_G dyck:d2 CRO_D {: RESULT = Math.max(d1, d2 + 1); :}
+    ;
+  \end{lstlisting}
+\end{corrections}
+
+
+
+\begin{exercice}[Grammaire de la calculatrice]
+
+  On souhaite maintenant définir une grammaire complète pour des expressions
+  arithmétiques avec priorités usuelles des opérateurs.
+
+  \begin{questions}
+
+  \item Modifiez le fichier \texttt{Parser.cup} pour implémenter la grammaire suivante.  
+    $$
+    \begin{array}{ll}
+      G = \langle & \{\textsc{number}, +, *, (, )\},
+      \{\mathit{expr}, \mathit{somme}, \mathit{produit}, \mathit{terme}\},
+      \mathit{expr},\\
+      & \left\{ \begin{array}{lllll}
+        \mathit{expr}    &\rightarrow& \mathit{somme} \\
+        \mathit{somme}   &\rightarrow& \mathit{somme} + \mathit{produit} &\mid& \mathit{produit} \\
+        \mathit{produit} &\rightarrow& \mathit{produit} * \mathit{terme} &\mid& \mathit{terme} \\
+        \mathit{terme} &\rightarrow& (\;\mathit{somme}\;) &\mid& \textsc{number} \\
+      \end{array} \right\}\;\rangle
+    \end{array}
+    $$
+    Pensez à déclarer les non-terminaux, de type \lstinline|Integer|, dans la section des déclarations.
+
+  \item Ajoutez des actions sémantiques pour que chaque non-terminal retourne
+    la valeur de l'expression correspondante.
+    Le non-terminal \lstinline|expr| doit renvoyer le résultat final affiché par \texttt{Main}.
+
+  \item Ajoutez la \emph{soustraction}.
+    Votre grammaire doit respecter les priorités usuelles :
+    \begin{itemize}
+    \item \texttt{*} est plus prioritaire que \texttt{+} et \texttt{-} ;
+    \item \texttt{+} et \texttt{-} sont associatives à gauche (par exemple $1-2-3 = (1-2)-3$).
+    \end{itemize}
+
+  \item Ajoutez l'opérateur unaire \texttt{-} pour les nombres et les parenthèses.
+    L'opposé unaire doit être plus prioritaire que la multiplication,
+    mais moins que les parenthèses.
+    Par exemple, l'expression \verb|-(2*-3)| doit être évaluée à \verb|6|.
+  \end{questions}
+
+  On souhaite maintenant ajouter des opérations booléennes à notre calculatrice.
+  La valeur booléenne \texttt{faux} sera représentée par l'entier $0$,
+  et la valeur booléenne \texttt{vrai} sera représentée par n'importe quel entier non nul, par défaut $1$.
+
+  On cherche à implémenter les opérateurs suivants (du moins prioritaire au plus prioritaire) :
+  \lstinline|ou|, puis \lstinline|et|, puis \lstinline|non|, puis \lstinline|=|,
+  puis enfin les opérateurs arithmétiques sur les entiers.
+  L'opérateur \lstinline|=| est ici un \emph{test d’égalité} :
+  il devra produire $1$ si les deux opérandes sont égaux, et $0$ sinon.
+
+  \begin{questions}
+
+  \item Modifiez votre calculatrice pour prendre en charge
+    les opérateurs \lstinline|ou|, \lstinline|et|, \lstinline|non| et \lstinline|=|.
+    
+  \end{questions}
+
+\end{exercice}
+\begin{corrections}
+  \begin{lstlisting}[gobble=4]
+    /* Terminaux ajoutés pour les booléens */
+    terminal PLUS, MOINS, MULTIPLIE, PAR_G, PAR_D, EGAL, OU, ET, NON;
+    terminal Integer ENTIER;
+     
+    /* Non-terminaux : tous transportent un entier */
+    non terminal Integer input, expr, disjonction, conjonction, negation;
+    non terminal Integer comparaison, somme, produit, facteur, terme;
+          
+    /* Point d'entrée */
+    input ::=
+        expr:e                             {: RESULT = e; :}
+    ;
+     
+    /* --- Opérations Booléennes --- */
+     
+    // OU : Moins prioritaire
+    expr ::=
+        expr:e OU disjonction:d            {: RESULT = (e != 0 || d != 0) ? 1 : 0; :}
+      | disjonction:d                      {: RESULT = d; :}
+    ;
+     
+    // ET
+    disjonction ::=
+        disjonction:d ET conjonction:c     {: RESULT = (d != 0 && c != 0) ? 1 : 0; :}
+      | conjonction:c                      {: RESULT = c; :}
+    ;
+     
+    // NON
+    conjonction ::=
+        NON negation:n                     {: RESULT = (n==0) ? 1 : 0; :}
+      | negation:n                         {: RESULT = n; :}
+    ;
+     
+    // EGALITÉ (=) : Plus prioritaire que la logique, moins que l'arithmétique
+    negation ::=
+        comparaison:c1 EGAL comparaison:c2 {: RESULT = c1==c2 ? 1 : 0; :}
+      | comparaison:c                      {: RESULT = c; :}
+    ;
+     
+    /* --- Opérations Arithmétiques --- */
+     
+    // SOMME (+, -) : Associatifs à gauche
+    comparaison ::=
+        comparaison:c PLUS somme:s         {: RESULT = c + s; :}
+      | comparaison:c MOINS somme:s        {: RESULT = c - s; :}
+      | somme:s                            {: RESULT = s; :}
+    ;
+     
+    // PRODUIT ( * )
+    somme ::=
+        somme:s MULTIPLIE produit:p        {: RESULT = s * p; :}
+      | produit:p                          {: RESULT = p; :}
+    ;
+     
+    // MOINS UNAIRE : Plus prioritaire que *, moins que les parenthèses
+    produit ::=
+        MOINS produit:p                    {: RESULT = -p; :}
+      | facteur:f                          {: RESULT = f; :}
+    ;
+     
+    // TERME DE BASE (Parenthèses, Nombres)
+    facteur ::=
+        PAR_G expr:e PAR_D                 {: RESULT = e; :}
+      | ENTIER:n                           {: RESULT = n; :}
+    ;
+  \end{lstlisting}
+\end{corrections}
+
+\endgroup
+\endinput

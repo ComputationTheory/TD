@@ -12,7 +12,7 @@
 
   \begin{questions}
   \item Construire un automate fini déterministe $A$ qui reconnaît les mots contenant un nombre pair de $a$.
-  \item Construire un automate fini déterministe $B$ qui reconnaît les mots contenant un nombre multiple de $3$ de $b$.
+  \item Construire un automate fini déterministe $B$ qui reconnaît les mots dont le nombre de $b$ est multiple de $3$.
   \item Construire le produit cartésien $A \times B$ et préciser l'ensemble des états acceptants.
   \item Poser le système d'équations rationnelles reliant les langages droits des états de $A \times B$.
   \item En déduire une expression rationnelle pour $L$.
@@ -24,17 +24,18 @@
 
   \begin{questions}
 
-  \item Deux états selon la parité du nombre de $a$ lus ; $b$ ne change pas la parité.
+  \item
+    Deux états selon la parité du nombre de $a$ lus ; $b$ ne change pas la parité.
     \begin{tikzpicture}[automaton, baseline=(E.base)]
-      \state[initial, accepting] (E) at (0,1) {E};
-      \state                     (O) at (0,0) {O};
-      \path (E) edge[loop right] node       {$b$} (E);
-      \path (O) edge[loop right] node       {$b$} (O);
+      \state[initial, accepting] (E) at (0,0) {E};
+      \state                     (O) at (1,0) {O};
+      \path (E) edge[loop below] node       {$b$} (E);
+      \path (O) edge[loop below] node       {$b$} (O);
       \path (E) edge[bend right] node[swap] {$a$} (O);
       \path (O) edge[bend right] node[swap] {$a$} (E);
     \end{tikzpicture}
 
-  \item
+  \item\vspace{-3mm}
     \begin{tikzpicture}[automaton, baseline=(R0.base)]
       \state[initial, accepting] (R0) at (0,0) {$0$};
       \state                     (R1) at (1,0) {$1$};
@@ -47,8 +48,8 @@
       \path (R2) edge[bend left]  node {$b$} (R0);
     \end{tikzpicture}
 
-  \item
-    \begin{tikzpicture}[automaton, baseline=(E0.base), x=20mm, y=20mm]
+  \item\vspace{-2mm}
+    \begin{tikzpicture}[automaton, baseline=(E0.base), x=15mm, y=15mm]
       \state[initial, accepting] (E0) at (0,1) {$E,0$};
       \state                     (O0) at (0,0) {$O,0$};
       \state                     (E1) at (1,1) {$E,1$};
