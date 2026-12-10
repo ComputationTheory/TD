@@ -1,0 +1,79 @@
+% SPDX-License-Identifier: CC-BY-SA-4.0
+% Author: Matthieu Perrin
+
+\begingroup
+
+Dans toute cette fiche, $\Sigma$ désigne un alphabet fini, et $a,b\in\Sigma$ sont deux lettres distinctes.
+
+\begin{lemma}[Lemme de l'étoile]\label{lemma:pumping_rational}
+  Si un langage $L\subseteq\Sigma^\star$ est rationnel,
+  alors il existe un entier $N>0$ tel que tout mot de $L$
+  de longueur au moins $N$ admet une décomposition
+  en trois facteurs $xyz$ vérifiant :
+  \begin{itemize}
+  \item $|xy|\leq N$ ;
+  \item $y\neq\varepsilon$ ;
+  \item pour tout $i\in\mathbb{N}$, $xy^iz\in L$.
+  \end{itemize}
+\end{lemma}
+
+Le lemme de l'étoile donne une condition nécessaire,
+mais non suffisante, pour qu'un langage soit rationnel.
+Il permet donc de démontrer qu'un langage n'est pas
+rationnel, mais ne permet pas de démontrer directement
+qu'un langage est rationnel.
+Nous allons maintenant illustrer l'utilisation du lemme de l'étoile pour démontrer
+que le langage $\{a^nb^n\mid n\in\mathbb{N}\}$ n'est pas rationnel. 
+
+\begin{proposition}\label{proposition:pumping_rational}
+  Le langage $L=\{a^nb^n\mid n\in\mathbb{N}\}$ n'est pas rationnel.
+\end{proposition}
+
+\begin{structuredproof}[proposition \ref{proposition:pumping_rational}]
+  \SupposonsParContradiction{$L$ rationnel}{$L$ n'est pas rationnel}{
+    \Donc $L$ vérifie le lemme de l'étoile :
+    $\exists N>0, \forall u\in L,\ |u|\geq N \Rightarrow \exists x,y,z\in\Sigma^\star,$\;
+    \nl\label{pumping_rational:property:decomposition1}
+    \Relation{}{}{u=xyz}\;
+    \nl\label{pumping_rational:property:decomposition2}
+    \Relation{}{\land}{|xy|\leq N}\;
+    \nl\label{pumping_rational:property:decomposition3}
+    \Relation{}{\land}{y \neq \varepsilon}\;
+    \nl\label{pumping_rational:property:decomposition4}
+    \Relation{}{\land}{\forall i\in\mathbb{N},\ xy^iz \in L.}\;
+    \Notons $N>0$ la borne donnée par le lemme de l'étoile.\;
+    \Posons \underline{$u=a^Nb^N$}.\;
+    \OnA $u\in L$ et $|u|=2N\geq N$.\;
+    \Notons $x, y, z$ les facteurs de la décomposition donnée par le lemme de l'étoile appliqué à $u$.\;
+    \hfill\begin{tikzpicture}[word, x=7.5mm, y=3mm, every cell/.style={draw=none}]\small
+    \cell (a1) {$a$};
+    \cell      {$\cdots$};
+    \cell (an) {$a$};
+    \cell      {$\cdot$};
+    \cell (b1) {$b$};
+    \cell      {$\cdots$};
+    \cell (bn) {$b$};
+    \draw [decorate, decoration={brace, amplitude=4pt        }] ([xshift=1mm]a1.north west) -- ([xshift=-1mm]an.north east) node[midway,yshift= 3mm]{$N$};
+    \draw [decorate, decoration={brace, amplitude=4pt        }] ([xshift=1mm]b1.north west) -- ([xshift=-1mm]bn.north east) node[midway,yshift= 3mm]{$N$};
+    \draw [decorate, decoration={brace, amplitude=4pt, mirror}] ([xshift=1mm]a1.south west) -- ([xshift=-1mm]an.south west) node[midway,yshift=-3mm]{$|xy|\le N$};
+    \draw [decorate, decoration={brace, amplitude=4pt, mirror}] ([xshift=1mm]an.south west) -- ([xshift=-1mm]bn.south east) node[midway,yshift=-3mm]{$z$};
+    \node [anchor=east] at (a1.west) {$u=$};
+    \end{tikzpicture}\hfill\;
+    \OnA
+    \Relation{x}{=}{a^{|x|}}      \Justification{\Par* (\ref{pumping_rational:property:decomposition2}), $xy$ n'est composé que de $a$ ;}
+    \Relation{y}{=}{a^{|y|}}      \Justification{\Par* (\ref{pumping_rational:property:decomposition2}) ;}
+    \Relation{z}{=}{a^{N-|xy|}b^N} \Justification{\Par* (\ref{pumping_rational:property:decomposition1}), $xyz = u = a^N b^N$.}
+    \Posons \underline{$i=0$}.\;
+    \OnA
+    \Relation{xy^iz}{=}{xz}\\
+    \Relation{}{=}{a^{N-|y|}b^N}\\
+    \nl\label{pumping_rational:property:contradictionFalse}\Donc
+    \Relation{xy^iz}{\notin}{L}       \Justification{\Par* (\ref{pumping_rational:property:decomposition3}), $N-|y|\neq N$.}
+    \nl\label{pumping_rational:property:contradictionTrue}\Or
+    \Relation{xy^iz}{\in}{L}          \Justification{\Par* (\ref{pumping_rational:property:decomposition4}) appliqué à $i$.}
+    \Contradiction sur $xy^iz \in L$. \Justification{\Par* (\ref{pumping_rational:property:contradictionFalse}) et (\ref{pumping_rational:property:contradictionTrue}).}
+  }
+\end{structuredproof}
+
+\endgroup
+\endinput

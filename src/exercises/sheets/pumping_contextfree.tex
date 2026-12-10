@@ -1,0 +1,96 @@
+% SPDX-License-Identifier: CC-BY-SA-4.0
+% Author: Matthieu Perrin
+
+\begingroup
+
+Dans toute cette fiche, $\Sigma$ désigne un alphabet fini, et $a,b,c\in\Sigma$ sont trois lettres distinctes.
+
+\begin{lemma}[Lemme de pompage]\label{lemma:pumping_contextfree}
+  Si un langage $L\subseteq\Sigma^\star$ est algébrique,
+  alors il existe un entier $N>0$ tel que tout mot de $L$
+  de longueur au moins $N$ admet une décomposition
+  en cinq facteurs $vwxyz$ vérifiant :
+  \begin{itemize}
+  \item $|wxy|\leq N$ ;
+  \item $wy\neq\varepsilon$ ;
+  \item pour tout $i\in\mathbb{N}$, $vw^ixy^iz\in L$.
+  \end{itemize}
+\end{lemma}
+
+Comme le lemme de l'étoile pour les langages rationnels,
+le lemme de pompage donne une condition nécessaire,
+mais non suffisante, pour qu'un langage soit algébrique.
+Nous allons illustrer son utilisation en démontrant que
+le langage $\{a^nb^nc^n\mid n\in\mathbb{N}\}$
+n'est pas algébrique.
+
+\begin{proposition}\label{proposition:pumping_contextfree}
+  Le langage $L=\{a^nb^nc^n\mid n\in\mathbb{N}\}$
+  n'est pas algébrique.
+\end{proposition}
+
+\begin{structuredproof}[proposition \ref{proposition:pumping_contextfree}]
+  \SupposonsParContradiction{$L$ algébrique}{$L$ n'est pas algébrique}{
+    \Donc $L$ vérifie le lemme de pompage :
+    $\exists N>0, \forall u\in L,\ |u|\geq N \Rightarrow \exists v,w,x,y,z\in\Sigma^\star,$\;
+    \nl\label{pumping_contextfree:property:decomposition1}
+    \Relation{}{}{u=vwxyz}\;
+    \nl\label{pumping_contextfree:property:decomposition2}
+    \Relation{}{\land}{|wxy|\leq N}\;
+    \nl\label{pumping_contextfree:property:decomposition3}
+    \Relation{}{\land}{wy \neq \varepsilon}\;
+    \nl\label{pumping_contextfree:property:decomposition4}
+    \Relation{}{\land}{\forall i\in\mathbb{N},\ vw^ixy^iz \in L.}\;
+
+    \Notons $N>0$ la borne donnée par le lemme de pompage.\;
+    \Posons \underline{$u=a^Nb^Nc^N$}.\;
+    \OnA $u\in L$ et $|u|=3N\geq N$.\;
+    \Notons $v,w,x,y, z$ les facteurs de la décomposition donnée par le lemme de pompage appliqué à $u$.\;
+    \hfill\begin{tikzpicture}[word, x=7.5mm, y=3mm, every cell/.style={draw=none}]\small
+      \cell (a1) {$a$};
+      \cell      {$\cdots$};
+      \cell (an) {$a$};
+      \cell      {$\cdot$};
+      \cell (b1) {$b$};
+      \cell      {$\cdots$};
+      \cell (bn) {$b$};
+      \cell      {$\cdot$};
+      \cell (c1) {$c$};
+      \cell      {$\cdots$};
+      \cell (cn) {$c$};
+      \draw [decorate, decoration={brace, amplitude=4pt}]         ([xshift=1mm]a1.north west) -- ([xshift=-1mm]an.north east) node[midway,yshift=3mm]{$N$};
+      \draw [decorate, decoration={brace, amplitude=4pt}]         ([xshift=1mm]b1.north west) -- ([xshift=-1mm]bn.north east) node[midway,yshift=3mm]{$N$};
+      \draw [decorate, decoration={brace, amplitude=4pt}]         ([xshift=1mm]c1.north west) -- ([xshift=-1mm]cn.north east) node[midway,yshift=3mm]{$N$};
+      \draw [decorate, decoration={brace, amplitude=4pt, mirror}] ([xshift=1mm]a1.south west) -- ([xshift=-1mm]an.south west) node[midway,yshift=-3mm]{$v$};
+      \draw [decorate, decoration={brace, amplitude=4pt, mirror}] ([xshift=1mm]an.south west) -- ([xshift=-1mm]b1.south east) node[midway,yshift=-3mm]{$|wxy|\leq N$};
+      \draw [decorate, decoration={brace, amplitude=4pt, mirror}] ([xshift=1mm]b1.south east) -- ([xshift=-1mm]cn.south east) node[midway,yshift=-3mm]{$z$};
+      \node [anchor=east] at (a1.west) {$u=$};
+    \end{tikzpicture}\hfill\;
+
+    \Notons $\alpha  \in \{a, b, c\}$ \TelQue* $|wy|_\alpha = 0$
+    \Justification{\Par* (\ref{pumping_contextfree:property:decomposition2}), $wy$ n'a pas de $a$ ou pas de $c$.}
+    \Notons $\beta \in \{a, b, c\}$ \TelQue* $|wy|_\beta > 0$
+    \Justification{\Par* (\ref{pumping_contextfree:property:decomposition3}), $wy$ contient au moins une lettre.}
+    \Posons \underline{$i=2$}.\;
+
+    \OnA
+    \Relation{|vw^ixy^iz|_\alpha}{=}{|vwxyz|_\alpha + |wy|_\alpha}\\
+    \Relation{}{=}{N}
+    \Justification{\Par* $|vwxyz|_\alpha = N$ et $|wy|_\alpha = 0$.}
+    \OnA
+    \Relation{|vw^ixy^iz|_\beta}{=}{|vwxyz|_\beta + |wy|_\beta}\\
+    \Relation{}{>}{N}
+    \Justification{\Par* $|vwxyz|_\beta = N$ et $|wy|_\beta > 0$.}
+    \Donc
+    \Relation{|vw^ixy^iz|_\alpha}{\neq}{|vw^ixy^iz|_\beta.}\\
+    \nl\label{pumping_contextfree:property:contradictionFalse}\Donc
+    \Relation{vw^ixy^iz}{\notin}{L.}\\
+    \nl\label{pumping_contextfree:property:contradictionTrue}\Or
+    \Relation{vw^ixy^iz}{\in}{L}
+    \Justification{\Par* (\ref{pumping_contextfree:property:decomposition4}), appliqué à $i$.}
+    \Contradiction sur $vw^ixy^iz\in L$.\Justification{\Par* (\ref{pumping_contextfree:property:contradictionFalse}) et (\ref{pumping_contextfree:property:contradictionTrue}).}
+  }
+\end{structuredproof}
+
+\endgroup
+\endinput

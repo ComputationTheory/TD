@@ -1,0 +1,119 @@
+% SPDX-License-Identifier: CC-BY-SA-4.0
+% Author: Matthieu Perrin
+
+\begingroup
+
+\begin{exercice}[Langages non algébriques]\label{exo:parsing/expressiveness/pumping2}
+
+  Démontrer que les langages suivants ne sont pas algébriques.
+  \begin{questions}
+  \item $L_1 \eqdef \{a^nb^nc^nd^n\mid n\in\mathbb N\}$
+  \item $L_2 \eqdef \{a^nb^mc^nd^m\mid n,m\in\mathbb N\}$
+  \item $L_3 \eqdef \{ww\mid w\in\{a,b\}^\star\}$
+  \end{questions}
+
+\end{exercice}
+
+\begin{corrections}
+
+  \begin{questions}
+  \item Supposons (par l'absurde) que $L_1$ est algébrique.\\
+    Alors $L_1$ vérifie le lemme de pompage, donc il existe
+    $N>0$ tel que pour tout mot $u\in L_1$ tel que $|u|\geq N$,
+    il existe $v,w,x,y,z\in\Sigma^\star$ tels que $u=vwxyz$,
+    $wy\neq\varepsilon$, $|wxy|\leq N$ et pour tout
+    $i\in\mathbb{N}$, $vw^ixy^iz\in L_1$.\\
+    \textbf{Posons $u=a^Nb^Nc^Nd^N$.}
+    Clairement, $u\in L_1$ et $|u|=4N\geq N$.
+    Notons $v,w,x,y,z$ les facteurs de la décomposition
+    donnée par le lemme de pompage.\\
+    Comme $wy\neq\varepsilon$, il existe
+    $\alpha\in\{a,b,c,d\}$ tel que $|wy|_\alpha>0$.\\
+    Comme $|wxy|\leq N$, $wxy$ ne peut contenir que deux
+    lettres distinctes au plus.
+    Il existe donc $\beta\in\{a,b,c,d\}$ tel que $|wy|_\beta=0$.\\
+    \textbf{Posons $i=2$.}
+    On a alors
+    $$
+    |vw^ixy^iz|_\alpha
+    = N+|wy|_\alpha
+    > N
+    = N+|wy|_\beta
+    = |vw^ixy^iz|_\beta.
+    $$
+    Donc $vw^ixy^iz\notin L_1$.
+    Or $vw^ixy^iz\in L_1$ d'après le lemme de pompage.
+    Absurde, donc $L_1$ n'est pas algébrique.
+
+  \item Supposons (par l'absurde) que $L_2$ est algébrique.
+    Alors $L_2$ vérifie le lemme de pompage.
+    Notons $N>0$ la borne donnée par le lemme de pompage.\\
+    \textbf{Posons $u=a^Nb^Nc^Nd^N$.}
+    Clairement, $u\in L_2$ et $|u|=4N\geq N$.
+    Notons $v,w,x,y,z$ les facteurs de la décomposition
+    donnée par le lemme de pompage.\\
+    Comme $|wxy|\leq N$, $wy$ ne peut contenir à la fois
+    un $a$ et un $c$, ni à la fois un $b$ et un $d$.
+    Comme $wy\neq\varepsilon$, on a donc
+    $|wy|_a\neq|wy|_c$ ou $|wy|_b\neq|wy|_d$.\\
+    \textbf{Posons $i=2$.}
+    On a alors
+    $$
+    \begin{array}{ll}
+      |vw^ixy^iz|_a=N+|wy|_a &
+      |vw^ixy^iz|_c=N+|wy|_c\\
+      |vw^ixy^iz|_b=N+|wy|_b &
+      |vw^ixy^iz|_d=N+|wy|_d.
+    \end{array}
+    $$
+    Donc $|vw^ixy^iz|_a\neq|vw^ixy^iz|_c$
+    ou $|vw^ixy^iz|_b\neq|vw^ixy^iz|_d$.
+    Ainsi, $vw^ixy^iz\notin L_2$.
+    Or $vw^ixy^iz\in L_2$ d'après le lemme de pompage.
+    Absurde, donc $L_2$ n'est pas algébrique.
+
+  \item Supposons (par l'absurde) que $L_3$ est algébrique.
+    Alors $L_3$ vérifie le lemme de pompage.
+    Notons $N>0$ la borne donnée par le lemme de pompage.\\
+    \textbf{Posons $u=a^Nb^Na^Nb^N$.}
+    Clairement, $u=(a^Nb^N)^2\in L_3$ et $|u|=4N\geq N$.
+    Notons $v,w,x,y,z$ les facteurs de la décomposition
+    donnée par le lemme de pompage.\\
+    Comme $|wxy|\leq N$, $wxy$ ne peut intersecter que
+    deux blocs consécutifs de lettres au plus.\\
+    \textbf{Posons $i=0$.}
+    On obtient
+    $$
+    vw^ixy^iz=vxz=a^pb^qa^rb^s,
+    $$
+    avec $p,q,r,s\leq N$ et $p+q+r+s<4N$,
+    puisque $wy\neq\varepsilon$.
+
+    Distinguons deux cas :
+    \begin{itemize}
+    \item Si $p,q,r,s>0$, alors, pour que $vxz$ soit
+      le carré d'un mot, il faudrait que $p=r$ et $q=s$.
+      Or, seuls deux blocs consécutifs au plus ont été modifiés,
+      et au moins un bloc a été modifié.
+      On a donc $p\neq r$ ou $q\neq s$.
+    \item Si l'un des exposants est nul, alors un bloc entier
+      a été supprimé.
+      Comme $|wy|\leq|wxy|\leq N$, les trois autres blocs
+      sont intacts.
+      Le mot obtenu contient donc $N$ occurrences d'une
+      lettre et $2N$ occurrences de l'autre, regroupées
+      de telle sorte qu'il ne peut être le carré d'un mot :
+      il possède un unique bloc maximal non vide de l'une
+      des deux lettres.
+    \end{itemize}
+    Dans les deux cas, $vw^ixy^iz\notin L_3$.
+    Or $vw^ixy^iz\in L_3$ d'après le lemme de pompage.
+    Absurde, donc $L_3$ n'est pas algébrique.
+  \end{questions}
+
+\end{corrections}
+
+\endgroup
+\endinput
+
+

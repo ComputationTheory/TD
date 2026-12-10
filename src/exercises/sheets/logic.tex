@@ -1,0 +1,316 @@
+% SPDX-License-Identifier: CC-BY-SA-4.0
+% Author: Matthieu Perrin
+
+\begingroup
+
+\paragraph*{Construction d'une formule logique.}
+Un prédicat est une formule logique paramétrée par une ou plusieurs
+variables. En instanciant ces variables par des arguments, on obtient
+une proposition. On construit des formules logiques en combinant des
+prédicats élémentaires à l'aide des symboles suivants.
+
+\medskip
+\noindent
+\begin{tikzpicture}[2Darray, y=7.5mm]
+  \newcolumn[width=.27\textwidth, cell={header west}]
+  \newcolumn[width=.20\textwidth]
+  \newcolumn[width=.52\textwidth]
+
+  \newrow[cell={header north}]
+  \movefront
+  \cell{Construction};
+  \cell{Condition de vérité};
+
+  \newrow\moverow
+  \cell{Constante fausse};
+  \cell{$\False$};
+  \cell{Toujours fausse.};
+
+  \newrow\moverow
+  \cell{Conjonction};
+  \cell{$\varphi\land\psi$};
+  \cell{$\varphi$ et $\psi$ sont toutes les deux vraies.};
+
+  \newrow\moverow
+  \cell{Disjonction};
+  \cell{$\varphi\lor\psi$};
+  \cell{Au moins l'une des deux propositions est vraie.};
+
+  \newrow\moverow
+  \cell{Implication};
+  \cell{$\varphi\Rightarrow\psi$};
+  \cell{$\varphi$ est fausse ou $\psi$ est vraie.};
+
+  \newrow\moverow
+  \cell{Quantification universelle};
+  \cell{$\forall x,\ \varphi(x)$};
+  \cell{$\varphi(x)$ est vraie pour toute valeur de $x$.};
+
+  \newrow\moverow
+  \cell{Quantification existentielle};
+  \cell{$\exists x,\ \varphi(x)$};
+  \cell{$\varphi(x)$ est vraie pour au moins une valeur de $x$.};
+
+  \newrow[cell={header north}, skip=2mm]
+  \moverow\movefront
+  \cell{Notation dérivée};
+  \cell{Définition};
+
+  \newrow\moverow
+  \cell{Constante vraie};
+  \cell{$\True$};
+  \cell{$\False\Rightarrow\False$};
+
+  \newrow\moverow
+  \cell{Négation};
+  \cell{$\neg\varphi$};
+  \cell{$\varphi\Rightarrow\False$};
+
+  \newrow\moverow
+  \cell{Équivalence};
+  \cell{$\varphi\Leftrightarrow\psi$};
+  \cell{$(\varphi\Rightarrow\psi)
+    \land(\psi\Rightarrow\varphi)$};
+
+  \newrow\moverow
+  \cell{Universalité restreinte};
+  \cell{$\forall x\in E,\ \varphi(x)$};
+  \cell{$\forall x,\ x\in E\Rightarrow\varphi(x)$};
+
+  \newrow\moverow
+  \cell{Existence restreinte};
+  \cell{$\exists x\in E,\ \varphi(x)$};
+  \cell{$\exists x,\ x\in E\land\varphi(x)$};
+
+  \newrow\moverow
+  \cell{Unicité conditionnelle};
+  \cell{$\exists?x,\ \varphi(x)$};
+  \cell{$\forall x,\forall y,\
+    \varphi(x)\land\varphi(y)\Rightarrow x=y$};
+
+  \newrow\moverow
+  \cell{Existence-unicité};
+  \cell{$\exists!x,\ \varphi(x)$};
+  \cell{$(\exists x,\ \varphi(x))
+    \land(\exists?x,\ \varphi(x))$};
+\end{tikzpicture}
+
+\paragraph*{Rédaction d'une démonstration.}
+Une démonstration est une suite finie d'étapes de raisonnement
+permettant d'établir une proposition à partir d'hypothèses.
+À chaque étape, son état est décrit par un ensemble de faits connus :
+hypothèses, théorèmes du cours et résultats intermédiaires.
+Une démonstration est terminée lorsque la proposition à démontrer
+fait partie des faits établis.
+
+Chaque étape élémentaire correspond à l'application d'une règle logique, parmi celles énoncées dans le tableau ci-contre.
+À chaque symbole logique élémentaire correspondent en général deux types de règles :
+\begin{itemize}
+\item Les \emph{règles d'introduction} permettent de démontrer une proposition construite avec ce symbole.
+  On utilise généralement \Donc* pour annoncer la proposition démontrée.
+\item Les \emph{règles d'élimination} permettent d'exploiter une proposition construite avec ce symbole.
+  On utilise généralement \Par* pour rappeler la proposition utilisée, et \OnA* pour annoncer
+  la conséquence déduite.
+\end{itemize}
+
+On introduit également des formulations particulières pour mettre en évidence certaines étapes
+du raisonnement. Par exemple, puisque $\neg\varphi$ est défini comme $\varphi\Rightarrow\False$,
+on utilise la règle d'introduction de l'implication pour démontrer une négation,
+en précisant \og \ParContradiction \fg.
+De même, la formulation \og \Contradiction sur $\psi$ \fg abrège une application
+de la règle d'élimination de l'implication :
+\og \OnA $\False$ \Par* $\psi\Rightarrow\False$, \Comme* $\psi$ \fg.
+Enfin, en logique classique, le raisonnement par l'absurde permet de conclure $\varphi$
+après avoir démontré $\neg\neg\varphi$ par contradiction.
+
+On peut omettre des étapes intermédiaires ou fusionner plusieurs étapes de raisonnement
+lorsque les règles appliquées se retrouvent sans ambiguïté.
+
+\noindent
+\begin{tikzpicture}[2Darray]
+  \newcolumn[width=.05\textwidth, cell={header west}]
+  \newcolumn[width=.445\textwidth]
+  \newcolumn[width=.495\textwidth]
+
+  \newrow[height=7.5mm, cell={header north}]
+  \movefront
+  \cell{Coupure (preuve d'un résultat intermédiaire)};
+  \cell{Substitution (propriété de l'égalité)};
+
+  \newrow[height=24mm]\moverow
+  \cell{\rotatebox{90}{Structure}};
+  \cell{
+    \begin{structuredargument}
+      \Montrons{$\varphi$}{
+        \tcp{Démonstration de $\varphi$.}
+      }
+      \tcp{Suite de la preuve en utilisant $\varphi$.}
+    \end{structuredargument}
+  };
+  \cell{
+    \begin{structuredargument}
+      \tcp{Démonstration de $\varphi(x)$.}
+      \tcp{Démonstration de $x=y$.}
+      \Donc $\varphi(y)$.
+    \end{structuredargument}
+  };
+
+  \newrow   [height=7.5mm, cell={header north}, skip=2mm]
+  \moverow\movefront
+  \cell{Règles d'introduction};
+  \cell{Règles d'élimination};
+  
+  % \land
+  \newrow[height=24mm]\moverow
+  \cell{\rotatebox{90}{$\varphi\land\psi$}};
+  \cell{
+    \begin{structuredargument}
+      \tcp{Démonstration de $\varphi$.}
+      \tcp{Démonstration de $\psi$.}
+      \Donc $\varphi\land\psi$.\;
+    \end{structuredargument}
+  };
+  \cell{
+    \begin{structuredargument}
+      \tcc{Règle d'élimination à gauche :}
+      \OnA $\varphi$ \Justification{\Par* $\varphi\land\psi$.}
+      \tcc{Règle d'élimination à droite :}
+      \OnA $\psi$    \Justification{\Par* $\varphi\land\psi$.}
+    \end{structuredargument}
+  };
+
+  % \lor
+  \newrow[height=34mm]\moverow
+  \cell{\rotatebox{90}{$\varphi\lor\psi$}};
+  \cell{
+    \begin{structuredargument}
+      \tcc{Règle d'introduction à gauche :}
+      \tcp{Démonstration de $\varphi$.}
+      \Donc $\varphi\lor\psi$.\;
+      \tcc{Règle d'introduction à droite :}
+      \tcp{Démonstration de $\psi$.}
+      \Donc $\varphi\lor\psi$.\;
+    \end{structuredargument}
+  };
+  \cell{
+    \begin{structuredargument}
+      \DistinguonsLesCas{$\varphi\lor\psi$}{$\theta$}{
+        \Cas{$\varphi$}{
+          \tcp{Démonstration de $\theta$.}
+        }
+        \Cas{$\psi$}{
+          \tcp{Démonstration de $\theta$.}
+        }
+      }
+    \end{structuredargument}
+  };
+
+  % \Rightarrow
+  \newrow[height=19mm]\moverow
+  \cell{\rotatebox{90}{$\varphi\Rightarrow\psi$}};
+  \cell{
+    \begin{structuredargument}
+      \Supposons{$\varphi$}{$\varphi\Rightarrow\psi$}{
+        \tcp{Démonstration de $\psi$.}
+      }
+    \end{structuredargument}
+  };
+  \cell{
+    \begin{structuredargument}
+      \tcc{Règle appelée \emph{modus ponens}}
+      \tcp{Démonstration de $\varphi$.}
+      \OnA $\psi$ \Justification{\Par* $\varphi\Rightarrow\psi$, \Comme* $\varphi$.}
+    \end{structuredargument}
+  };
+
+  % \forall
+  \newrow[height=19mm]\moverow
+  \cell{\rotatebox{90}{$\forall x, \varphi(x)$}};
+  \cell{
+    \begin{structuredargument}
+      \Soitx(\tcp*[h]{$x$ doit être une nouvelle variable}){$x$}{$\forall x,\ \varphi(x)$}{
+        \tcp{Démonstration de $\varphi(x)$.}
+      }
+    \end{structuredargument}
+  };
+  \cell{
+    \begin{structuredargument}
+      \Posons $t= \mathit{expression}$.\;
+      \OnA $\varphi(t)$ \Justification{\Par* $\forall x,\ \varphi(x)$ \AppliqueA* $t$.}
+    \end{structuredargument}
+  };
+
+  % \exists
+  \newrow[height=19mm]\moverow
+  \cell{\rotatebox{90}{$\exists x, \varphi(x)$}};
+  \cell{
+    \begin{structuredargument}
+      \tcp{Démonstration de $\varphi(t)$.}
+      \DoncPrenant $x=t$, $\exists x,\ \varphi(x)$.\;
+    \end{structuredargument}
+  };
+  \cell{
+    \begin{structuredargument}
+      \tcp{$t$ doit être une nouvelle variable}
+      \Notons $t$ \TelQue* $\varphi(t)$ \Justification{\Par* $\exists x,\ \varphi(x)$.}
+    \end{structuredargument}
+  };
+
+  \newrow[height=7.5mm, cell={header north}, skip=2mm]
+  \moverow\movefront
+  \cell{Raisonnement par contradiction};
+  \cell{Raisonnement par l'absurde};
+
+  % \neg
+  \newrow[height=24mm]\moverow
+  \cell{\rotatebox{90}{$\neg \varphi$}};
+  \cell[align=left]{
+    \begin{structuredargument}
+      \SupposonsParContradiction{$\varphi$}{$\neg\varphi$}{
+        \tcp{Démonstration de $\psi$ et $\neg\psi$.}
+        \Contradiction sur $\psi$.\;
+      }
+    \end{structuredargument}
+  };
+  \cell[align=left]{
+    \begin{structuredargument}
+      \SupposonsParAbsurde{$\neg\varphi$}{$\varphi$}{
+        \tcp{Démonstration de $\psi$ et $\neg\psi$.}
+        \Contradiction sur $\psi$.\;
+      }
+    \end{structuredargument}
+  };
+
+  \newrow[height=7.5mm, cell={header north}, skip=2mm]
+  \moverow\movefront
+  \cell{Raisonnement par récurrence};
+  \cell{Raisonnement par récurrence forte};
+
+  \newrow[height=34mm]\moverow
+  \cell{\rotatebox{90}{$\forall n\in \mathbb{N}, \varphi(n)$}};
+  \cell{
+    \begin{structuredargument}
+      \Recurrence{$n\in\mathbb{N}$}{$\varphi(n)$}{
+        \Initialisation{}{
+          \tcp{Démonstration de $\varphi(0)$.}
+        }
+        \Heredite{\Soit $n \in \mathbb{N}$ \TelQue* $\varphi(n)$.}{
+          \tcp{Démonstration de $\varphi(n+1)$.}
+        }
+      }
+    \end{structuredargument}
+  };
+  \cell{
+    \begin{structuredargument}
+      \RecurrenceForte{$n\in\mathbb{N}$}{$\varphi(n)$}{
+        \Heredite{\Soit $n \in \mathbb{N}$ \TelQue* $\forall m<n,\ \varphi(m)$.}{
+          \tcp{Démonstration de $\varphi(n)$.}
+        }
+      }
+    \end{structuredargument}
+  };
+
+\end{tikzpicture}
+
+\endgroup
+\endinput

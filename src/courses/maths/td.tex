@@ -1,0 +1,48 @@
+% SPDX-License-Identifier: CC-BY-SA-4.0
+% Author: Matthieu Perrin
+
+\documentclass[livret]{td}
+
+\usepackage{src/sty/requirements}
+
+\codeUE{}
+\intituleUE[Rappels de logique et de mathématiques]{Rappels de logique\\ et de mathématiques}
+\institution{Nantes Université}
+\logo{src/img/logoUN.png}
+
+\author[Matthieu \textsc{Perrin}]{
+  Matthieu \textsc{Perrin}\\
+  Laboratoire des Sciences du Numérique de Nantes \\
+  UMR CNRS 6004\\
+  Bureau 410, bâtiment 34\\
+  \url{matthieu.perrin@univ-nantes.fr}\\
+}
+ 
+\cursus[Licence Informatique]{
+  \ifelselivret{%
+    UFR Sciences et Techniques\\
+    Licence Informatique\\
+  }{Licence Informatique}%
+}
+
+\hypersetup{
+  pdftitle  = {Rappels de logique et de mathématiques},
+  pdfauthor = {Matthieu Perrin},
+  pdfsubject  = {Fiches de cours sur les fondements de la logique et des mathématiques},
+  pdfkeywords = {Logique, démonstration, théorie des ensembles}
+}
+
+\begin{document}
+
+\maketitlepage
+\typesession[FC]{Fiche de cours}
+
+\session{Logique et rédaction des démonstrations}
+\input{sheets/logic}
+
+\session{Outils mathématiques de modélisation}
+\input{sheets/set_theory}
+
+\end{document}
+
+\endinput

@@ -1,0 +1,156 @@
+% SPDX-License-Identifier: CC-BY-SA-4.0
+% Author: Matthieu Perrin
+
+\begingroup
+
+Dans toute cette fiche, $\Sigma$ désigne un alphabet
+et $A,B\in\mathscr{P}(\Sigma^\star)$ deux langages.
+
+Le lemme d'Arden permet de résoudre une équation de la forme :
+$$X = AX \mid B.$$
+Dans cette équation, $A$ et $B$ sont des langages connus,
+tandis que $X$ est un langage inconnu.
+Comme en algèbre, on cherche à exprimer l'inconnue en fonction
+des données de l'équation, ici à l'aide des opérations rationnelles.
+
+Ce résultat est notamment utilisé pour construire une expression
+rationnelle à partir d'un automate fini, en résolvant un système
+d'équations dont les inconnues sont associées aux états de l'automate.
+
+\begin{lemma}[Existence d'une solution]\label{arden:lemma:existence}
+  $A^\star B$ est solution de $X=AX\mid B$.
+  $$
+  \forall \Sigma, \forall A,B\in\mathscr{P}(\Sigma^\star),\quad
+  \underline{A^\star B} = A \cdot (\underline{A^\star B}) \cup B
+  $$
+\end{lemma}
+
+\begin{structuredproof}[lemme \ref{arden:lemma:existence}]
+  \OnA
+  \Relation{A(A^\star B)\cup B}{=}{(AA^\star)B\cup B}              \Justification{\Par* associativité de la concaténation ;}
+  \Relation{                 }{=}{(AA^\star\cup\{\varepsilon\})B} \Justification{\Par* factorisation de $B$ ;}
+  \Relation{                 }{=}{A^\star B}                      \Justification{\Par* l'identité $A^\star = AA^\star \mid \varepsilon$.}
+  \Donc $A^\star B$ est solution de $X=AX\mid B$.
+\end{structuredproof}
+
+\begin{lemma}[Minimalité de la solution]\label{arden:lemma:minimality}
+  $A^\star B$ est inclus dans toute solution de l'équation $X = AX \mid B$.
+  $$
+  \forall \Sigma, \forall A,B\in\mathscr{P}(\Sigma^\star),\quad
+  \forall \mathcal{X} \in \mathscr{P}(\Sigma^\star), (\mathcal{X} = A \cdot \mathcal{X} \cup B) \Rightarrow\quad
+  \underline{A^\star B} \subseteq \mathcal{X}
+  $$
+\end{lemma}
+
+\begin{structuredproof}[lemme \ref{arden:lemma:minimality}]
+  \Soitx(\Justification*[]{\tcp*[h]{Montrons que $A^\star B\subseteq\mathcal{X}$}}){$\mathcal{X}$ une solution de $X=AX\mid B$}{
+    $\forall \mathcal{X},  (\mathcal{X} = A \cdot \mathcal{X} \cup B) \Rightarrow A^\star B \subseteq \mathcal{X}$
+  }{
+    \Recurrence{$n\in\mathbb{N}$}{$A^nB\subseteq\mathcal{X}$}[\nl\label{arden:lemma:minimality:induction}]{
+      \Initialisation(\Justification*[]{\tcp*[h]{Montrons que $A^0B\subseteq\mathcal{X}$}}){}{
+        \OnA
+        \Relation{A^0B}{=}{B}                               \Justification{\Par* définition de $A^0$ ;}
+        \Relation{}{\subseteq}{A\mathcal{X}\cup B}          \Justification{\Par* croissance de l'union.}
+        \Donc
+        \Relation{A^0B}{\subseteq}{\mathcal{X}}             \Justification{\Par* définition de $\mathcal{X}$.}
+      }
+      \Heredite(\Justification*[]{\tcp*[h]{Montrons que $A^{n+1}B\subseteq\mathcal{X}$}}){\Soit $n\in \mathbb{N}$ \TelQue* $A^nB\subseteq\mathcal{X}$.}{
+        \OnA
+        \Relation{A^{n+1}B}{=} {A(A^nB)}                     \Justification{\Par* définition de $A^{n+1}$ ;}
+        \Relation{}{\subseteq}{A\mathcal{X}}                \Justification{\Par* l'hypothèse de récurrence ;}
+        \Relation{}{\subseteq}{A\mathcal{X} \cup B}         \Justification{\Par* croissance de l'union.}
+        \Donc
+        \Relation{A^{n+1}B}{\subseteq}{\mathcal{X}}          \Justification{\Par* définition de $\mathcal{X}$.}
+      }
+    }
+    \OnA
+    \Relation{A^\star B}{=}{\left(\bigcup_{i\in\mathbb{N}} A^i\right) B}     \Justification{\Par* définition de $A^\star$ ;}
+    \Relation{}        {=}{\bigcup_{i\in\mathbb{N}} \left(A^iB\right)}      \Justification{\Par* distributivité de la concaténation ;}
+    \Relation{}{\subseteq}{\bigcup_{i\in\mathbb{N}} \mathcal{X}}            \Justification{\Par* (\ref{arden:lemma:minimality:induction}) appliqué à $i$.}
+    \Donc
+    \Relation{A^\star B}{\subseteq}{\mathcal{X}}                          \Justification{\Par* idempotence de l'union.}
+  }
+\end{structuredproof}
+
+\newpage
+
+\begin{lemma}[Unicité]\label{arden:lemma:unicity}
+  Si $\varepsilon\notin A$, alors toute solution de $X=AX\mid B$ est égale à $A^\star B$.
+  $$
+  \forall \Sigma, \forall A,B\in\mathscr{P}(\Sigma^\star), \varepsilon\notin A \Rightarrow \quad
+  \forall \mathcal{X} \in \mathscr{P}(\Sigma^\star), (\mathcal{X} = A \cdot \mathcal{X} \cup B) \Rightarrow \quad
+  \mathcal{X} = \underline{A^\star B}
+  $$
+\end{lemma}
+
+\begin{structuredproof}[lemme \ref{arden:lemma:unicity}]
+  \Supposons(\Justification*[]{\tcp*[h]{Montrons que $\mathcal{X}=A^\star B$}}){
+    $\varepsilon\notin A$, \Soit* $\mathcal{X}$ une solution de $X=AX\mid B$
+  }{
+    $
+    \varepsilon\notin A \Rightarrow \forall \mathcal{X},
+    (\mathcal{X} = A \cdot \mathcal{X} \cup B) \Rightarrow
+    \mathcal{X} = \underline{A^\star B}
+    $
+  }{
+    \RecurrenceForte{$n\in\mathbb{N}$}{$\mathcal{X}\cap\Sigma^n\subseteq A^\star B$}[\nl\label{arden:lemma:unicity:induction}]{
+      \Heredite(\Justification*[]{\tcp*[h]{Montrons que $\mathcal{X}\cap\Sigma^n\subseteq A^\star B$}}){
+        \Soit $n \in \mathbb{N}$ \TelQue* $\forall m<n,\ \mathcal{X}\cap\Sigma^m\subseteq A^\star B$
+      }{
+        \Soitx(\Justification*[]{\tcp*[h]{Montrons que $u\in A^\star B$}}){$u\in\mathcal{X}\cap\Sigma^n$}{$\mathcal{X}\cap\Sigma^n \subseteq A^\star B$}{
+          \DistinguonsLesCas(\Justification{\Par* $u\in\mathcal{X}=A\mathcal{X}\cup B$}){$u\in A\mathcal{X}\lor u\in B$}{$u\in A^\star B$}{
+            \Cas{$u\in A\mathcal{X}$}{
+              \Notons $a\in A$ et $x\in\mathcal{X}$ \TelsQue* $u=ax$.\;
+              \OnA
+              \Relation{|x|}{=}{|u|-|a|}\\
+              \Relation{}   {<}{n}                            \Justification{\Par* $\varepsilon\notin A$.}
+              \OnA
+              \Relation{x}{\in}{\mathcal{X}\cap\Sigma^{|x|}}   \Justification{\Par* définition de $\Sigma^{|x|}$ ;}
+              \nl\label{arden:lemma:unicity:xin}
+              \Relation{x}{\in}{A^\star B}                     \Justification{\Par* l'hypothèse de récurrence pour $m=|x|$.}
+              \OnA
+              \Relation{u}{=}{ax}\\
+              \Relation{ }{\in}{AA^\star B}                    \Justification{\Par* $a\in A$ et (\ref{arden:lemma:unicity:xin}).}
+              \Donc
+              \Relation{u}{\in}{A^\star B}                     \Justification{\Par* définition de $A^\star$.}
+            }
+            \Cas{$u\in B$}{
+              \OnA
+              \Relation{B}{=}{A^0B}                           \Justification{\Par* définition de $A^0$ ;}
+              \Relation{}{\subseteq}{A^\star B}                \Justification{\Par* définition de $A^\star$.}
+              \Donc
+              \Relation{u}{\in}{A^\star B}                     \Justification{\Par* $u \in B$.}
+            }
+          }
+        }
+      }
+    }
+    \OnA
+    \Relation{\mathcal{X}}{=}{\bigcup_{i\in\mathbb{N}}(\mathcal{X}\cap\Sigma^i)}  \Justification{\Par* définition de $\Sigma^\star$ ;}
+    \Relation{}{\subseteq}{\bigcup_{i\in\mathbb{N}}(A^\star B)}                    \Justification{\Par* (\ref{arden:lemma:unicity:induction}) appliqué à $i$.}
+    \Donc
+    \Relation{\mathcal{X}}{\subseteq}{A^\star B}                             \Justification{\Par* idempotence de l'union.}
+    \OnA
+    \Relation{A^\star B}{\subseteq}{\mathcal{X}}                             \Justification{\Par* le lemme \ref{arden:lemma:minimality} (minimalité).}
+    \Donc
+    \Relation{\mathcal{X}}{=}{A^\star B}                                     \Justification{\Par* double inclusion.}
+  }
+\end{structuredproof}
+
+\begin{proposition}[Lemme d'Arden]\label{arden:proposition:arden}
+  $A^\star B$ est la \emph{plus petite solution}, pour
+  l'inclusion, de l'équation :
+  $$X = AX \mid B.$$
+  De plus, si $\varepsilon \notin A$, alors $A^\star B$ est
+  l'\emph{unique solution} de cette équation.
+\end{proposition}
+
+\begin{structuredproof}[lemme d'Arden]
+  \OnA : $A^\star B$ est la plus petite solution de l'équation $X=AX\mid B$
+  \Justification{\Par* les lemmes \ref{arden:lemma:existence} et \ref{arden:lemma:minimality}.}
+  \OnA : si $\varepsilon\notin A$, alors $A^\star B$ est l'unique solution de $X=AX\mid B$
+  \Justification{\Par* les lemmes \ref{arden:lemma:existence} et \ref{arden:lemma:unicity}.}
+\end{structuredproof}
+
+\endgroup
+\endinput

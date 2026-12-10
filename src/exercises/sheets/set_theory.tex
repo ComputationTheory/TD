@@ -1,0 +1,300 @@
+% SPDX-License-Identifier: CC-BY-SA-4.0
+% Author: Matthieu Perrin
+
+\begingroup
+
+\newcommand\definerowset[4]{
+  \newrow\moverow
+  \cell{#1};
+  \cell{$#2$};
+  \cell[align=left] (n) {$#3$};
+  \node   at ([xshift=5mm]n.center) {$#4$};
+}
+
+\paragraph*{Notion d'ensemble.}
+Un ensemble est une collection non ordonnée d'objets, appelés ses
+\emph{éléments}. On note $x\in E$ si $x$ appartient à l'ensemble $E$.
+Dans les définitions suivantes, $A$, $B$ et $E$ désignent
+des ensembles, et $P$ un prédicat.
+Le complémentaire de $A$ est défini relativement à un ensemble
+$E$ tel que $A\subseteq E$.
+
+Dans la théorie usuelle des ensembles (ZFC), tous les objets
+manipulés sont des ensembles, dont les éléments sont eux-mêmes
+des ensembles. Les axiomes de la théorie précisent quels ensembles
+existent. On admet ici l'existence des ensembles usuels et des
+constructions suivantes.
+
+\medskip
+\noindent
+\begin{tikzpicture}[2Darray, y=7.5mm]
+  \newcolumn[width=.3\textwidth, cell={header west}]
+  \newcolumn[width=.195\textwidth]
+  \newcolumn[width=.5\textwidth]
+  
+  \newrow[cell={header north}]
+  \movefront
+  \cell{Notation};
+  \cell{Définition};
+
+  \definerowset{Appartenance}               {x \in A}            {~}{\text{Prédicat primitif (non défini)}}
+  \definerowset{Ensemble vide}              {\emptyset}          {\forall x,}{x \notin \emptyset}
+  \definerowset{Définition en extension}    {\{a_1,\ldots,a_n\}} {\forall x,}{x\in\{a_1,\ldots,a_n\}\Leftrightarrow x=a_1\lor\cdots\lor x=a_n}
+  \definerowset{Définition en compréhension}{\{v\in E\mid P(v)\}}{\forall x,}{x\in\{v\in E\mid P(v)\}\Leftrightarrow x\in E\land P(x)}
+  \definerowset{Égalité}                    {A = B}              {\forall x,}{x \in A \Leftrightarrow x \in B}
+  \definerowset{Inclusion}                  {A\subseteq B}       {\forall x,}{x \in A \Rightarrow x \in B}
+  \definerowset{Ensemble des parties}       {\mathscr{P}(E)}     {\forall A, A\in \mathscr{P}(E) \Leftrightarrow}{A \subseteq E}
+  \definerowset{Union}                      {A\cup B}            {\forall x, x\in A\cup B \Leftrightarrow}{x \in A \lor  x \in B}
+  \definerowset{Intersection}               {A\cap B}            {\forall x, x\in A\cap B \Leftrightarrow}{x \in A \land x \in B}
+  \definerowset{Différence}                 {A\setminus B}       {\forall x, x\in A\setminus B \Leftrightarrow}{x \in A \land x \notin B}
+  \definerowset{Complémentaire pour $E$}    {\overline{A}}       {\forall x, x\in\overline{A}\Leftrightarrow}{x\in E\land x\notin A}
+\end{tikzpicture}
+
+\paragraph*{Preuve par double inclusion.}
+Deux ensembles sont égaux si, et seulement si, ils contiennent
+les mêmes éléments (axiome d'extensionalité).
+Pour démontrer une égalité entre ensembles $A$ et $B$,
+on peut procéder par double inclusion : on démontre $A \subseteq B$ puis $B \subseteq A$,
+et on en déduit que $A = B$.
+
+\paragraph*{Propriétés des opérations ensemblistes.}
+Soient $A,B,C,E$ des ensembles, tels que $A,B \subseteq E$.
+
+\medskip
+\noindent
+\begin{tikzpicture}[2Darray, y=7.5mm]
+  \newcolumn[width=.22\textwidth, cell={header west}]
+  \newcolumn[width=.385\textwidth]
+  \newcolumn[width=.385\textwidth]
+
+  \newrow[cell={header north}]
+  \movefront
+  \cell{Union};
+  \cell{Intersection};
+
+  \newrow\moverow
+  \cell{Associativité};
+  \cell{$(A\cup B)\cup C=A\cup(B\cup C)$};
+  \cell{$(A\cap B)\cap C=A\cap(B\cap C)$};
+
+  \newrow\moverow
+  \cell{Commutativité};
+  \cell{$A\cup B=B\cup A$};
+  \cell{$A\cap B=B\cap A$};
+
+  \newrow\moverow
+  \cell{Idempotence};
+  \cell{$A\cup A=A$};
+  \cell{$A\cap A=A$};
+
+  \newrow\moverow
+  \cell{Élément neutre};
+  \cell{$A\cup\emptyset=A$};
+  \cell{$A\cap E=A$};
+
+  \newrow\moverow
+  \cell{Élément absorbant};
+  \cell{$A\cup E=E$};
+  \cell{$A\cap\emptyset=\emptyset$};
+
+  \newrow\moverow
+  \cell{Distributivité};
+  \cell{$A\cup(B\cap C)=(A\cup B)\cap(A\cup C)$};
+  \cell{$A\cap(B\cup C)=(A\cap B)\cup(A\cap C)$};
+
+  \newrow\moverow
+  \cell{Lois de De Morgan};
+  \cell{$\overline{A\cup B}=\overline A\cap\overline B$};
+  \cell{$\overline{A\cap B}=\overline A\cup\overline B$};
+
+\end{tikzpicture}
+
+\newpage
+\paragraph*{Couples et relations.}
+Un couple $\langle x,y\rangle$ est une collection ordonnée de deux
+éléments. Une relation binaire est un ensemble de couples. 
+Ainsi, une relation binaire peut être vue comme un prédicat à deux arguments. 
+Plus généralement, un $n$-uplet est une collection ordonnée de $n$ éléments,
+et une relation $n$-aire est un ensemble de $n$-uplets.
+
+\medskip
+\noindent
+\begin{tikzpicture}[2Darray, y=7mm]
+  \newcolumn[width=.27\textwidth, cell={header west}]
+  \newcolumn[width=.22\textwidth]
+  \newcolumn[width=.50\textwidth]
+
+  \newrow[cell={header north}]
+  \movefront
+  \cell{Notation};
+  \cell{Définition};
+
+  \newrow\moverow
+  \cell{Couple};
+  \cell{$\langle x,y\rangle$};
+  \cell{$\langle x,y\rangle=\langle x',y'\rangle \Leftrightarrow x=x'\land y=y'$};
+  
+  \newrow\moverow
+  \cell{Produit cartésien};
+  \cell{$A\times B$};
+  \cell{$\langle x,y\rangle\in A\times B \Leftrightarrow x\in A\land y\in B$};
+
+  \newrow\moverow
+  \cell{Relation binaire};
+  \cell{$\bowtie$};
+  \cell{$\bowtie~\in\mathscr{P}(A\times B)$};
+
+  \newrow\moverow
+  \cell{Notation infixe};
+  \cell{$x \bowtie y$};
+  \cell{$\langle x,y\rangle\in~\bowtie$};
+
+\end{tikzpicture}
+
+\paragraph*{Relations homogènes.}
+Une relation $\bowtie$ est dite \emph{homogène} sur un ensemble $E$
+si $\bowtie~\in\mathscr{P}(E\times E)$.
+Une relation homogène est une \emph{relation d'ordre} si elle est
+réflexive, transitive et antisymétrique, et une
+\emph{relation d'équivalence} si elle est réflexive, transitive
+et symétrique. Soit $\equiv$ une relation d'équivalence. 
+
+\medskip
+\noindent
+\begin{tikzpicture}[2Darray, y=7mm]
+  \newcolumn[width=.3\textwidth, cell={header west}]
+  \newcolumn[width=.695\textwidth]
+
+  \newrow[cell={header north}]
+  \movefront
+  \cell{Définition};
+
+  \newrow\moverow
+  \cell{Réflexivité};
+  \cell[align=left] (refle) {$\forall x \in E,$};
+  \node   at ([xshift=5mm]refle.center) {$x \bowtie x$};
+
+  \newrow\moverow
+  \cell{Symétrie};
+  \cell[align=left] (symme) {$\forall x \in E, \forall y\in E,$};
+  \node   at ([xshift=5mm]symme.center) {$x \bowtie y \Rightarrow y \bowtie x$};
+
+  \newrow\moverow
+  \cell{Asymétrie};
+  \cell[align=left] (asymm) {$\forall x \in E, \forall y\in E,$};
+  \node   at ([xshift=5mm]asymm.center) {$x \bowtie y \Rightarrow \neg(y \bowtie x)$};
+
+  \newrow\moverow
+  \cell{Antisymétrie};
+  \cell[align=left] (antis) {$\forall x \in E, \forall y\in E,$};
+  \node   at ([xshift=5mm]antis.center) {$x \bowtie y\land y \bowtie x \Rightarrow x=y$};
+
+  \newrow\moverow
+  \cell{Transitivité};
+  \cell[align=left] (trans) {$\forall x \in E, \forall y\in E, \forall z\in E,$};
+  \node   at ([xshift=5mm]trans.center) {$x \bowtie y\land y \bowtie z \Rightarrow x \bowtie z$};
+  
+  \newrow\moverow
+  \cell{Totalité};
+  \cell[align=left] (total) {$\forall x \in E, \forall y\in E,$};
+  \node   at ([xshift=5mm]total.center) {$x \bowtie y \lor y \bowtie x$};
+\end{tikzpicture}
+
+\medskip
+\noindent
+\begin{tikzpicture}[2Darray, y=7mm]
+  \newcolumn[width=.3\textwidth, cell={header west}]
+  \newcolumn[width=.195\textwidth]
+  \newcolumn[width=.5\textwidth]
+  
+  \newrow[cell={header north}]
+  \movefront
+  \cell{Notation};
+  \cell{Définition};
+
+  \newrow\moverow
+  \cell{Fermeture réflexive et transitive};
+  \cell{$\bowtie^\star$};
+  \cell{$\bigcap\{S\in\mathscr{P}(E\times E) \mid ~\bowtie~ \subseteq S\land S\text{ réflexive et transitive}\}$};
+
+  \newrow\moverow
+  \cell{Classe d'équivalence};
+  \cell{$[x]_{\equiv}$};
+  \cell{$\{y\in E\mid y \equiv x\}$};
+
+  \newrow\moverow
+  \cell{Ensemble quotient};
+  \cell{$E_{/\equiv}$};
+  \cell{$\{[x]_{\equiv} \mid x\in E\}$};
+
+\end{tikzpicture}
+
+\paragraph*{Fonctions.}
+Une fonction de $E$ dans $F$ est une relation qui associe
+à chaque élément de $E$ un unique élément de $F$.
+L'ensemble de ces fonctions est noté $\mathscr{F}(E,F)$.
+Dans les définitions suivantes, $f\in\mathscr{F}(E,F)$,
+$x\in E$ et $A\subseteq E$.
+La relation réciproque $f^{-1}$ est une fonction de $F$ dans $E$
+si, et seulement si, $f$ est bijective.
+
+\medskip
+\noindent
+\begin{tikzpicture}[2Darray, y=7mm]
+  \newcolumn[width=.3\textwidth, cell={header west}]
+  \newcolumn[width=.195\textwidth]
+  \newcolumn[width=.5\textwidth]
+
+  \newrow[cell={header north}]
+  \movefront
+  \cell{Notation};
+  \cell{Définition};
+
+  \newrow\moverow
+  \cell{Fonctions de $E$ vers $F$};
+  \cell{$\mathscr{F}(E,F)$};
+  \cell{$\left\{f \in \mathscr{P}(E\times F) \mid \forall x\in E, \exists!y\in F, \langle x,y\rangle\in f \right\}$};
+
+  \newrow\moverow
+  \cell{Application};
+  \cell{$f(x)$};
+  \cell{L'unique $y$ tel que $\langle x,y\rangle\in f$};
+
+  \newrow\moverow
+  \cell{Image d'un ensemble};
+  \cell{$f(A)$};
+  \cell{$\{y\in F\mid\exists x\in A,\ y=f(x)\}$};
+
+  \newrow[height=7.5mm]\moverow
+  \cell{Relation réciproque};
+  \cell{$f^{-1}$};
+  \cell{$\{\langle y,x\rangle\mid\langle x,y\rangle\in f\}$};
+
+\end{tikzpicture}
+
+\medskip
+\noindent
+\begin{tikzpicture}[2Darray, y=7mm]
+  \newcolumn[width=.3\textwidth, cell={header west}]
+  \newcolumn[width=.695\textwidth]
+
+  \newrow[cell={header north}]
+  \movefront
+  \cell{Définition};
+
+  \newrow\moverow
+  \cell{Fonction injective};
+  \cell{$\forall y\in F,\ \exists? x\in E,\ y=f(x)$};
+
+  \newrow\moverow
+  \cell{Fonction surjective};
+  \cell{$\forall y\in F,\ \exists  x\in E,\ y=f(x)$};
+
+  \newrow\moverow
+  \cell{Fonction bijective};
+  \cell{$\forall y\in F,\ \exists! x\in E,\ y=f(x)$};
+
+\end{tikzpicture}
+
+\endgroup
+\endinput

@@ -4,7 +4,7 @@
 \documentclass[livret]{td}
 
 \usepackage{src/sty/requirements}
-\usepackage{src/courses/cec/config}
+\usepackage{src/sty/cec}
 
 \hypersetup{
   pdftitle  = {Calculabilité et Complexité -- Livret de TD},
@@ -18,23 +18,22 @@
 \maketitlepage
 \typesession[TD]{Travaux Dirigés}
 
+
 \session{Sudoku}
 \input{limits/complexity/sudoku}
-
 
 
 \session{Automates finis}
 \input{lexing/automata_recall/determinisation}
 \input{lexing/automata_recall/write_automata}
 \input{lexing/automata_recall/complexity}
- 
 
-%\session{Automates à pile}
-%\input{parsing/pushdown/definitions}
-%\input{parsing/pushdown/write_pushdown}
-%\annexesession
-%\input{parsing/pushdown/revision}
-%\input{parsing/pushdown/challenge}
+
+\session{Grammaires rationnelles}
+\input{parsing/rational/write_rational}
+\input{parsing/rational/rational_to_other}
+\annexesession
+\input{parsing/rational/revision}
 
 
 \session{Analyse des grammaires contextuelles}

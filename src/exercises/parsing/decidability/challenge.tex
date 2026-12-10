@@ -3,78 +3,89 @@
 
 \begingroup
 
-\begin{exercice}[Mini-défi -- Stabilité des langages algébriques]\label{exo:parsing/decidability/challenge}
+\begin{exercice}[Contre-exemple au lemme de pompage]
 
-  Soient $L_1$ et $L_2$ deux langages algébriques sur un alphabet $\Sigma$.
+  On considère l'alphabet $\Sigma=\{a,b,c,d\}$ et les
+  langages suivants :
+  \begin{itemize}
+  \item $L_1 \eqdef \{b^jc^kd^\ell\mid j,k,\ell\in\mathbb N\}$,
+  \item $L_2 \eqdef \{a^ib^nc^nd^n\mid i,n\in\mathbb N,\ i>0\}$,
+  \item $L   \eqdef L_1\cup L_2$.
+  \item $L'  \eqdef L\cap\mathcal L(ab^\star c^\star d^\star)$.
+  \end{itemize}
+
   \begin{questions}
-  \item Montrer que $ L_1 \cup L_2 $, $ L_1 \cdot L_2 $ et $ L_1^\star $ sont trois langages algébriques.
-  \item Démontrer que l'intersection d'un langage rationnel et d'un langage algébrique est un langage algébrique. 
-  \item Montrer que $ L_1^{\textsc{r}} $, le langage contenant les mots miroir de $L_1$, est un langage algébrique. 
-  \item Soit $L_3 \eqdef \{a^n b^n a^k \mid n, k \in \mathbb{N}\}$. $L_3 \cap L_3^{\textsc{r}}$ est-il algébrique ?
-  \item Démontrer que le langage $L_4 = \{ a^i b^j c^k \mid i, j, k \in \mathbb{N} \land (i \neq j \lor j \neq k) \}$ est algébrique.
-  \item Le complémentaire de $L_4$ est-il algébrique ?
+  \item Montrer que $L_1$ est rationnel.
+  \item Montrer que $L'$ n'est pas algébrique.
+  \item En déduire que $L$ n'est pas algébrique.
+  \item Montrer que $L$ vérifie pourtant le lemme de pompage.\\
+    \emph{Indice :} on pourra choisir de pomper la première lettre des mots commençant par $a$.
   \end{questions}
 
 \end{exercice}
 
-
 \begin{corrections}
-  
-  Il existe deux grammaires algébriques $G_1 = \langle \Sigma, \Gamma_1, S_1, R_1\rangle$ et $G_2 = \langle \Sigma, \Gamma_2, S_2, R_2\rangle$ engendrant
-  respectivement $L_1$ et $L_2$, avec $\Gamma_1 \cap \Gamma_2 = \emptyset$. 
+
   \begin{questions}
-  \item Soit $S \notin \Gamma_1 \cup \Gamma_2$. 
+  \item On a $L_1=\mathcal L(b^\star c^\star d^\star)$,
+    donc $L_1$ est rationnel.
+
+  \item On a $L'=\{ab^nc^nd^n\mid n\in\mathbb N\}$.\\
+    Supposons (par l'absurde) que $L'$ est algébrique.\\
+    Alors $L'$ vérifie le lemme de pompage, donc il existe
+    $N\in\mathbb N$ tel que pour tout mot $u\in L'$ tel que
+    $|u|\ge N$, il existe $v,w,x,y,z\in\Sigma^\star$ tels que
+    $u=vwxyz$, $wy\neq\varepsilon$, $|wxy|\le N$ et pour tout
+    $i\in\mathbb N$, $vw^ixy^iz\in L'$.\\
+    \textbf{Posons $u=ab^Nc^Nd^N$.}
+    Clairement, on a $|u|=3N+1\ge N$ et $u\in L'$.\\
+    \textbf{Posons $i=2$.}
+    On a $vw^2xy^2z\in L'$ d'après le lemme de pompage.\\
+    Il y a deux cas à considérer :
     \begin{itemize}
-    \item $L_1 \cup L_2$ est engendré par $\langle \Sigma, \Gamma_1 \cup \Gamma_2 \cup \{S\}, S, R_1 \cup R_2 \cup \{S \rightarrow S_1 | S_2\} \rangle$.
-    \item $L_1 \cdot L_2$ est engendré par $\langle \Sigma, \Gamma_1 \cup \Gamma_2 \cup \{S\}, S, R_1 \cup R_2 \cup \{S \rightarrow S_1 S_2\} \rangle$.
-    \item $L_1 ^\star$ est engendré par $\langle \Sigma, \Gamma_1 \cup \{S\}, S, R_1 \cup \{S \rightarrow S_1 S | \varepsilon\} \rangle$.
+    \item Si $|wy|_a\neq 0$, alors $|vw^2xy^2z|_a=2$,
+      ce qui est absurde puisque les mots de $L'$ contiennent
+      exactement un $a$.
+    \item Sinon, comme $wy\neq\varepsilon$, il existe
+      $\alpha\in\{b,c,d\}$ tel que $|wy|_\alpha\neq 0$.\\
+      Comme $|wxy|\le N$, il existe $\beta\in\{b,c,d\}$
+      tel que $|wy|_\beta=0$.\\
+      Or $|vw^2xy^2z|_\alpha>N=|vw^2xy^2z|_\beta$,
+      ce qui est absurde puisque les mots de $L'$ contiennent
+      autant de $b$, de $c$ et de $d$.
     \end{itemize}
+    Absurde dans les deux cas, donc $L'$ n'est pas algébrique.
 
-  \item Supposons que $L_1$ est rationnel. Il existe un automate fini $\varepsilon$-libre $\langle \Sigma, Q_1, I_1, F_1, \mu_1 \rangle$
-    qui reconnaît $L_1$ et un automate à pile $\langle \Sigma, \Gamma, \blank, Q_2, I_2, F_2, \mu_2 \rangle$ qui reconnaît $L_2$. 
- 
-    Le langage $L_1 \cap L_2$ est reconnu par l'automate à pile
-    $\langle \Sigma, \Gamma, \blank, Q_1 \times Q_2, I_1 \times I_2, F_1 \times F_2, \mu_3 \rangle$,
-    avec
-    $$\begin{array}{@{~}r@{~}l@{~}c@{~}l@{~}c@{~}l@{~}l@{~}}
-      \mu_3 = \{&
-      \langle \langle \langle q_1, q_2\rangle, a, \pi \rangle, \langle \langle q'_1, q'_2\rangle, \pi' \rangle \rangle  &\mid&
-      \langle q_1, a, q'_1 \rangle \in \mu_1                                                                            &\land&
-      \langle \langle q_2, a, \pi \rangle, \langle q'_2, \pi' \rangle \rangle \in \mu_2                                 &\}\\
-      \cup\, \{&
-      \langle \langle \langle q_1, q_2\rangle, \varepsilon, \pi \rangle, \langle \langle q_1, q'_2\rangle, \pi' \rangle \rangle  &\mid&
-      q_1 \in Q_1                                                                                                               &\land&
-      \langle \langle q_2, \varepsilon, \pi \rangle, \langle q'_2, \pi' \rangle \rangle \in \mu_2                                &\}\\
-    \end{array}
-    $$
-    
-  \item $L_1^\textsc{r}$ est engendré par $\langle \Sigma, \Gamma_1, S_1, \bigcup_{A \rightarrow B \in R_1}\{ A \rightarrow B^\textsc{r} \} \rangle$.
+  \item Supposons (par l'absurde) que $L$ est algébrique.
+    Comme les langages algébriques sont stables par intersection
+    avec les langages rationnels et que
+    $\mathcal L(ab^\star c^\star d^\star)$ est rationnel,
+    $L'=L\cap\mathcal L(ab^\star c^\star d^\star)$ est
+    algébrique.
+    Absurde, donc $L$ n'est pas algébrique.
 
-  \item On a $L_3^{\textsc{r}} = \{a^k b^n a^n \mid n, k \geq 0\}$, et $L_3 \cap L_3^{\textsc{r}} = \{a^n b^n a^n \mid n \geq 0\}$, qui n'est pas algébrique.
-    On en déduit que les langages algébriques ne sont pas stables par intersection.
-    
-  \item On a $L_4 = L_5 \cup L_6 \cup L_7 \cup L_8$, avec :
+  \item \textbf{Posons $N=1$.}\\
+    Soit $u\in L$ tel que $|u|\ge N$.\\
+    \textbf{Posons $v=x=y=\varepsilon$, $w$ la première
+    lettre de $u$ et $z$ le suffixe restant.}\\
+    On a bien $u=vwxyz$, $wy\neq\varepsilon$ et $|wxy|=1\le N$.\\
+    Soit $i\in\mathbb N$.
+    Montrons que $vw^ixy^iz=w^iz\in L$.\\
+    Il y a deux cas à considérer :
     \begin{itemize}
-    \item $L_5 = \{a^i b^j c^k \mid i < j\}$.
-    \item $L_6 = \{a^i b^j c^k \mid i > j\}$.
-    \item $L_7 = \{a^i b^j c^k \mid j < k\}$.
-    \item $L_8 = \{a^i b^j c^k \mid j > k\}$.
+    \item Si $u\in L_1$, alors $w^iz\in L_1$, puisque
+      répéter ou supprimer la première lettre de $u$ ne
+      modifie pas l'ordre des lettres $b$, $c$ et $d$.
+      Donc $w^iz\in L$.
+    \item Si $u\in L_2$, alors il existe $k>0$ et
+      $n\in\mathbb N$ tels que $u=a^kb^nc^nd^n$.
+      On a donc $w=a$, $z=a^{k-1}b^nc^nd^n$ et
+      $w^iz=a^{k+i-1}b^nc^nd^n$.\\
+      Si $k+i-1>0$, alors $w^iz\in L_2$.\\
+      Sinon, $w^iz=b^nc^nd^n\in L_1$.\\
+      Dans les deux cas, $w^iz\in L$.
     \end{itemize}
-    L'union de langages algébriques est un langage algébrique. Il suffit donc de démontrer que chaque langage est algébrique.
-    $L_5 = \mathcal{L}\left(\left\langle\{a, b, c\}, \{S, A, C\}, S,
-    \left\{\begin{array}{lll}
-    S &\rightarrow& AC \\
-    A &\rightarrow& aAb \mid Ab \mid b \\
-    C &\rightarrow& cC \mid \varepsilon
-    \end{array}\right\}\right\rangle\right)$
- 
-    De même pour les autres trois langages, $L_4$ est donc algébrique.
- 
-  \item Soit $\overline{L_4} = \mathcal{S}((a|b|c)^\star) \setminus L_4$.
-    On remarque que $\overline{L_4} \cap \mathcal{S}(a^\star b^\star c^\star) = \{a^n b^n c^n \mid n\in \mathbb{N}\}$.
-    Comme $\mathcal{S}(a^\star b^\star c^\star)$ est rationnel, si $\overline{L_4}$ était algébrique, $\{a^n b^n c^n\}$ serait algébrique, or ce n’est pas le cas.
-    Donc, $\overline{L_4}$ n'est pas algébrique.
-
+    Donc $L$ vérifie le lemme de pompage.
   \end{questions}
 
 \end{corrections}

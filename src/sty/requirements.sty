@@ -6,14 +6,19 @@
 
 \RequirePackage[T1]{fontenc}
 \RequirePackage[hidelinks]{hyperref}
-\RequirePackage{amsmath,mathrsfs, stmaryrd}
+\RequirePackage{amsmath,mathrsfs,stmaryrd}
 \RequirePackage{pdfpages}
 \RequirePackage{cleveref}
 \RequirePackage{subcaption}
-\usetikzlibrary{decorations.pathmorphing, backgrounds, fit}
+\RequirePackage{mdframed}
+
+\usetikzlibrary{arrows.meta}
+\usetikzlibrary{decorations.markings}
+\usetikzlibrary{decorations.pathmorphing}
+\usetikzlibrary{decorations.pathreplacing}
+\usetikzlibrary{backgrounds, fit}
 \usetikzlibrary{patterns, patterns.meta}
 \usetikzlibrary{shapes.geometric}
-\RequirePackage{mdframed}
 
 \PassOptionsToPackage{vlined}{algorithm2e}
 \RequirePackage{algos}\AlgoFrench
@@ -21,6 +26,8 @@
 \RequirePackage{trees}
 \RequirePackage{dominos}
 \RequirePackage{citations}
+\RequirePackage{structuredproof}
+\RequirePackage{frameinput}
 
 \newcommand{\bigveeunique}{\mathop{\mathpalette\bigveeuniqueaux\relax}\displaylimits}
 \newcommand{\bigveeuniqueaux}[2]{%
@@ -35,8 +42,6 @@
 }
 
 \DeclareMathOperator\eqdef{\stackrel{\text{def}}{=}}
-\newtheorem{definition}{Definition}
-\newtheorem{theorem}{Théorème}
 
 \newcounter{indepfig}
 \AtBeginEnvironment{subfigure}{%
@@ -95,5 +100,22 @@
   <8.5-9.5> stmary9
   <9.5->    stmary10
 }{}
+
+
+
+
+\pgfkeys{
+  /inputoptions/revision/.code={%
+    \renewcommand{\exercisetitleprefix}{Révisions -- }%
+  },
+  /inputoptions/challenge/.code={%
+    \renewcommand{\exercisetitleprefix}{Mini-défi -- }%
+  }
+}
+
+\tikzset{
+  default cell/.append style={inner sep=5pt},
+  default header/.append style={rounded corners=10pt},
+}
 
 \endinput

@@ -4,7 +4,7 @@
 \documentclass[livret]{td}
 
 \usepackage{src/sty/requirements}
-\usepackage{src/courses/lea/config}
+\usepackage{src/sty/lea}
 
 \hypersetup{
   pdftitle  = {Langages et Automates -- Livret de TD},
@@ -24,75 +24,80 @@
 \input{foundations/maths/induction}
 \input{foundations/maths/equipotence}
 \annexesession
-\input{foundations/maths/revision}
-\input{foundations/maths/challenge}
-
-
+\input[revision]{foundations/maths/revision}
+\input[challenge]{foundations/maths/challenge}
+ 
+ 
 \session{Mots et langages}
 \input{foundations/languages/words}
 \input{foundations/languages/languages}
 \input{foundations/languages/palindrome}
 \annexesession
-\input{foundations/languages/revision}
-\input{foundations/languages/challenge}
-
-
+\input[revision]{foundations/languages/revision}
+\input[challenge]{foundations/languages/challenge}
+ 
+ 
 \session{Expressions rationnelles}
 \input{lexing/regexp/read_regexp}
 \input{lexing/regexp/write_regexp}
 \input{lexing/regexp/excel}
 \annexesession
-\input{lexing/regexp/revision}
-\input{lexing/regexp/challenge}
-
+\input[revision]{lexing/regexp/revision}
+\input[challenge]{lexing/regexp/challenge}
+ 
  
 \session{Lemme d'Arden et identités remarquables}
 \input{lexing/arden/simplification}
 \input{lexing/arden/arden}
 \input{lexing/arden/identities}
 \annexesession
-\input{lexing/arden/revision}
-\input{lexing/arden/challenge}
+\input[revision]{lexing/arden/revision}
+\input[challenge]{lexing/arden/challenge}
  
-
+ 
 \session{Automates finis}
 \input{lexing/automata/definitions}
 \input{lexing/automata/write_automata}
 \input{lexing/automata/normalform}
 \annexesession
-\input{lexing/automata/revision}
-\input{lexing/automata/challenge}
-
+\input[revision]{lexing/automata/revision}
+\input[challenge]{lexing/automata/challenge}
+ 
  
 \session{Théorème de Kleene}
 \input{lexing/kleene/automaton_to_regexp}
 \input{lexing/kleene/thompson}
 \annexesession
-\input{lexing/kleene/revision}
-\input{lexing/kleene/challenge}
+\input[revision]{lexing/kleene/revision}
+\input[challenge]{lexing/kleene/challenge}
  
  
 \session{Automates finis déterministes et complets}
 \input{lexing/determinisation/properties}
 \annexesession
-\input{lexing/determinisation/revision}
-\input{lexing/determinisation/challenge}
+\input[revision]{lexing/determinisation/revision}
+\input[challenge]{lexing/determinisation/challenge}
  
  
 \session{Automates minimaux et émondés}
 \input{lexing/minimisation/minimisation}
 \input{lexing/minimisation/equivalence}
 \annexesession
-\input{lexing/minimisation/revision}
-\input{lexing/minimisation/challenge}
+\input[revision]{lexing/minimisation/revision}
+\input[challenge]{lexing/minimisation/challenge}
  
  
 \session{Le lemme de l'étoile}
+\begin{abstract}
+  \ifnotcorrection{
+    Pour la rédaction des démonstrations, voir la fiche de cours \no~\ref{sheet:pumping_rational} (page~\pageref{sheet:pumping_rational}).
+  }
+\end{abstract}
 \input{lexing/expressiveness/pumping}
 \input{lexing/expressiveness/types}
 \annexesession
-\input{lexing/expressiveness/revision}
-\input{lexing/expressiveness/challenge}
+\input[revision]{lexing/expressiveness/revision}
+\input[challenge]{lexing/expressiveness/challenge}
  
  
 \session{Grammaires algébriques}
@@ -100,40 +105,64 @@
 \input{parsing/grammars/write_grammars}
 \input{parsing/grammars/read_grammars}
 \annexesession
-\input{parsing/grammars/revision}
-\input{parsing/grammars/challenge}
+\input[revision]{parsing/grammars/revision}
+\input[challenge]{parsing/grammars/challenge}
  
  
 \session{Algorithme Cocke-Younger-Kasami}
 \input{parsing/cyk/cyk}
 \input{parsing/cyk/fnc}
 \annexesession
-\input{parsing/cyk/revision}
-\input{parsing/cyk/challenge}
+\input[revision]{parsing/cyk/revision}
+\input[challenge]{parsing/cyk/challenge}
  
  
 \session{Automates à pile}
 \input{parsing/pushdown/definitions}
 \input{parsing/pushdown/write_pushdown}
 \annexesession
-\input{parsing/pushdown/revision}
-\input{parsing/pushdown/challenge}
+\input[revision]{parsing/pushdown/revision}
+\input[challenge]{parsing/pushdown/challenge}
+ 
+ 
+\session{Construction d'analyseurs syntaxiques}
+\input{parsing/decidability/lrparser}
+\annexesession
+\input[revision]{parsing/decidability/revision}
+\input[challenge]{parsing/rational/challenge}
  
  
 \session{Décidabilité des langages algébriques}
-\input{parsing/decidability/lrparser}
+\begin{abstract}
+  \ifnotcorrection{
+    Pour la rédaction des démonstrations, voir la fiche de cours \no~\ref{sheet:pumping_contextfree} (page~\pageref{sheet:pumping_contextfree}).
+  }
+\end{abstract}
 \input{parsing/decidability/pumping}
+\input{parsing/decidability/stability}
 \annexesession
-\input{parsing/decidability/revision}
-\input{parsing/decidability/challenge}
- 
+\input[revision]{parsing/decidability/pumping2}
+\input[challenge]{parsing/decidability/challenge}
 
-\session{Grammaires rationnelles}
-\input{parsing/rational/write_rational}
-\input{parsing/rational/rational_to_other}
-\annexesession
-\input{parsing/rational/revision}
-\input{parsing/rational/challenge}
+\ifnotcorrection{
+  \numerosession{1}
+  \typesession[FC]{Fiche de cours}
+
+  \session{Logique et rédaction des démonstrations}
+  \input{sheets/logic}
+
+  \session{Outils mathématiques de modélisation}
+  \input{sheets/set_theory}
+ 
+  \session{Démonstration du lemme d'Arden}
+  \input{sheets/arden}
+  
+  \session{Utilisation du lemme de l'étoile}\label{sheet:pumping_rational}
+  \input{sheets/pumping_rational}
+  
+  \session{Utilisation du lemme de pompage}\label{sheet:pumping_contextfree}
+  \input{sheets/pumping_contextfree}
+}
 
 \end{document}
 
